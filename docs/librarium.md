@@ -60,4 +60,12 @@ The 4.6.1 [arcology definitions](https://github.com/1lop1234/Stellaris-Workshop/
 
 [Dreamscaping](https://github.com/1lop1234/Stellaris-Workshop/blob/b175e1e054a0680ea61cf1fc77b01c679591443d/Stellaris/common/decisions/14_shroud_decisions.txt#L106-L142) uses owned_planets_only = no on a shrouded world. Probe decision visibility on an owned-system asteroid, barren planet and star, plus a foreign control case. If any class lacks the button, test a system selection event listing eligible targets. Avoid rerolling deposits on conversion.
 
-For patch verification, compare the installed common folders for decisions, districts, zones, deposits, planet_classes and pop_jobs against the pinned reference. Keep game files outside the mod. For engine behavior, use the installed game's script_documentation console command if available and review generated logs alongside error.log from a clean MCO test. Check actual station income before and after each cycle, including a mixed deposit and a save/reload.
+For patch verification, compare the installed common folders for decisions, districts, zones, deposits, planet_classes and pop_jobs against the pinned reference. Keep game files outside the mod. For engine behavior, review the MCO lines in game.log alongside error.log from a clean MCO test. Check actual station income before and after each cycle, including a mixed deposit and a save/reload.
+
+## 0.1.1 diagnostic pass
+
+The first playtest confirmed progression, shrinking, heat and completion. A missing yield in the UI leaves two possibilities to isolate first. Compare the number of deposits before and after each roll. If unchanged, inspect effect errors and deposit definitions. If increased, inspect survey visibility, station type and actual income. A station collects all MCO yields using the station type selected on the first cycle. Check each type separately because the station category also determines which bonuses apply.
+
+Machine & Robot Expansion provides a class picture, a dedicated district set and explicit specialization slots. For this experiment keep the standard set so existing urban and resource jobs survive. Test a dedicated pump slot and an urban archive alternative. If the extra district cannot be reached, test a custom set with explicit conversions for biological, machine and hive capitals.
+
+For a later visual test compare an asteroid class with a vanilla shield overlay against an ambient hologram effect. Check readability at size 1, persistence after reload, and income before and after. Avoid replacing the body or clearing existing deposits.

@@ -1,0 +1,10 @@
+mco_basics = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_ancient_alien_temple
+ situation_log_category = developments
+}
+mco_large = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_asteroid_approaching_planet
+ situation_log_category = developments
+}

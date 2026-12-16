@@ -16,13 +16,37 @@ mco_refresh = {
  else = { add_modifier = { modifier = mco_cool days = -1 } }
 }
 
+# Bind all payouts to one collector. Prefer an existing station or deposit.
 mco_roll = {
+ if = {
+  limit = { NOT = { has_planet_flag = mco_bound } }
+  set_planet_flag = mco_bound
+  if = {
+   limit = {
+    OR = {
+     has_research_station = yes
+     AND = {
+      has_mining_station = no
+      has_deposit_for = shipclass_research_station
+     }
+    }
+   }
+   set_planet_flag = mco_research
+  }
+  else_if = {
+   limit = { has_mining_station = no NOT = { has_deposit_for = shipclass_mining_station } }
+   set_planet_flag = mco_unassigned
+  }
+ }
+ export_trigger_value_to_variable = { trigger = num_deposits variable = mco_before }
+ log = "MCO roll [This.GetName] deposits before [This.mco_before]"
  random_list = {
   65 = {
+   if = { limit = { has_planet_flag = mco_unassigned } set_planet_flag = mco_research }
    random_list = {
-    1 = { add_deposit = d_physics_6 }
-    1 = { add_deposit = d_society_6 }
-    1 = { add_deposit = d_engineering_6 }
+    1 = { mco_add_yield = { YIELD = physics_6 } }
+    1 = { mco_add_yield = { YIELD = society_6 } }
+    1 = { mco_add_yield = { YIELD = engineering_6 } }
    }
   }
   35 = {
@@ -36,18 +60,37 @@ mco_roll = {
      }
     }
     random_list = {
-     1 = { add_deposit = d_minerals_6 }
-     1 = { add_deposit = d_energy_6 }
-     1 = { add_deposit = d_mco_food_2 }
+     1 = { mco_add_yield = { YIELD = minerals_6 } }
+     1 = { mco_add_yield = { YIELD = energy_6 } }
+     1 = { mco_add_yield = { YIELD = food_2 } }
     }
    }
    else = {
     random_list = {
-     1 = { add_deposit = d_minerals_4 }
-     1 = { add_deposit = d_energy_4 }
-     1 = { add_deposit = d_food_4 }
+     1 = { mco_add_yield = { YIELD = minerals_4 } }
+     1 = { mco_add_yield = { YIELD = energy_4 } }
+     1 = { mco_add_yield = { YIELD = food_4 } }
     }
    }
   }
+ }
+ remove_planet_flag = mco_unassigned
+ export_trigger_value_to_variable = { trigger = num_deposits variable = mco_after }
+ log = "MCO roll [This.GetName] deposits after [This.mco_after]"
+ if = {
+  limit = { check_variable = { which = mco_after value <= mco_before } }
+  log = "MCO WARNING deposit count did not increase on [This.GetName]"
+ }
+}
+
+mco_add_yield = {
+ if = {
+  limit = { has_planet_flag = mco_research }
+  add_deposit = d_mco_research_$YIELD$
+  log = "MCO research station [This.GetName] $YIELD$"
+ }
+ else = {
+  add_deposit = d_mco_mining_$YIELD$
+  log = "MCO mining station [This.GetName] $YIELD$"
  }
 }

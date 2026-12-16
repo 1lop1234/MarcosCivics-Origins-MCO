@@ -29,12 +29,25 @@ assert len(keys) == len(set(keys)) == len(loc.splitlines())-1
 for key in re.findall(r'(?:title|desc|name|custom_tooltip|fail_text)\s*=\s*(mco[\w.]+)', all_code):
     assert key in keys, key
 events = re.findall(r'(?m)^country_event\s*=\s*\{\s*id\s*=\s*(mco\.\d+)', all_code)
-assert len(events) == len(set(events)) == 6
+assert len(events) == len(set(events)) == 7
 assert set(re.findall(r'mco\.\d+', all_code)) == set(events)
 for key in re.findall(r'(?:add_deposit|modifier|initializer|change_pc|add_research_option)\s*=\s*((?:\w+_)?mco\w*)', all_code):
+    if key in {"d_mco_research_", "d_mco_mining_"}:
+        continue
     assert re.search(r'(?m)^'+key+r'\s*=\s*\{',all_code), key
 assert (root/"MCO.mod").read_text() == (mod/"descriptor.mod").read_text() + 'path="mod/MCO"\n'
-out = root / "dist/MCO-0.1.0.zip"
+yields = re.findall(r"YIELD = (\w+)", all_code)
+assert len(yields) == 9
+for value in yields:
+    for station in ("mining", "research"):
+        key = f"d_mco_{station}_{value}"
+        assert key in keys and key+" = {" in all_code, key
+for chain in ("mco_basics", "mco_large"):
+    assert chain+"_title" in keys and chain+"_desc" in keys
+    assert "event_chain = "+chain in all_code
+visible = [e for e in re.split(r"(?m)^country_event = ", all_code) if "title =" in e]
+assert len(visible) == 4 and all("picture =" in e for e in visible)
+out = root / "dist/MCO-0.1.1.zip"
 out.parent.mkdir(exist_ok=True)
 with ZipFile(out, "w", ZIP_DEFLATED) as archive:
     for path in files:

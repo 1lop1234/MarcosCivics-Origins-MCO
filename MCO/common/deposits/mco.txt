@@ -21,9 +21,111 @@ d_mco_damage = {
  }
  drop_weight = { weight = 0 }
 }
-d_mco_food_2 = {
+d_mco_mining_physics_6 = {
+ station = shipclass_mining_station
+ is_for_colonizable = no
+ resources = { category = orbital_mining_deposits produces = { physics_research = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_research_physics_6 = {
+ station = shipclass_research_station
+ is_for_colonizable = no
+ resources = { category = orbital_research_deposits produces = { physics_research = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_mining_society_6 = {
+ station = shipclass_mining_station
+ is_for_colonizable = no
+ resources = { category = orbital_mining_deposits produces = { society_research = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_research_society_6 = {
+ station = shipclass_research_station
+ is_for_colonizable = no
+ resources = { category = orbital_research_deposits produces = { society_research = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_mining_engineering_6 = {
+ station = shipclass_mining_station
+ is_for_colonizable = no
+ resources = { category = orbital_mining_deposits produces = { engineering_research = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_research_engineering_6 = {
+ station = shipclass_research_station
+ is_for_colonizable = no
+ resources = { category = orbital_research_deposits produces = { engineering_research = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_mining_energy_4 = {
+ station = shipclass_mining_station
+ is_for_colonizable = no
+ resources = { category = orbital_mining_deposits produces = { energy = 4 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_research_energy_4 = {
+ station = shipclass_research_station
+ is_for_colonizable = no
+ resources = { category = orbital_research_deposits produces = { energy = 4 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_mining_energy_6 = {
+ station = shipclass_mining_station
+ is_for_colonizable = no
+ resources = { category = orbital_mining_deposits produces = { energy = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_research_energy_6 = {
+ station = shipclass_research_station
+ is_for_colonizable = no
+ resources = { category = orbital_research_deposits produces = { energy = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_mining_minerals_4 = {
+ station = shipclass_mining_station
+ is_for_colonizable = no
+ resources = { category = orbital_mining_deposits produces = { minerals = 4 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_research_minerals_4 = {
+ station = shipclass_research_station
+ is_for_colonizable = no
+ resources = { category = orbital_research_deposits produces = { minerals = 4 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_mining_minerals_6 = {
+ station = shipclass_mining_station
+ is_for_colonizable = no
+ resources = { category = orbital_mining_deposits produces = { minerals = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_research_minerals_6 = {
+ station = shipclass_research_station
+ is_for_colonizable = no
+ resources = { category = orbital_research_deposits produces = { minerals = 6 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_mining_food_2 = {
  station = shipclass_mining_station
  is_for_colonizable = no
  resources = { category = orbital_mining_deposits produces = { food = 2 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_research_food_2 = {
+ station = shipclass_research_station
+ is_for_colonizable = no
+ resources = { category = orbital_research_deposits produces = { food = 2 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_mining_food_4 = {
+ station = shipclass_mining_station
+ is_for_colonizable = no
+ resources = { category = orbital_mining_deposits produces = { food = 4 } }
+ drop_weight = { weight = 0 }
+}
+d_mco_research_food_4 = {
+ station = shipclass_research_station
+ is_for_colonizable = no
+ resources = { category = orbital_research_deposits produces = { food = 4 } }
  drop_weight = { weight = 0 }
 }

@@ -1,0 +1,4 @@
+slot_mco_cooling = {
+ start = zone_mco_pumps
+ included_zone_sets = { mco_cooling }
+}

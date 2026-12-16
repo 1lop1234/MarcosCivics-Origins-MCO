@@ -1,5 +1,6 @@
 tech_mco_asteroids = {
  area = engineering
+ icon = "tech_space_mining_1"
  category = { voidcraft }
  tier = 1
  cost = 1000

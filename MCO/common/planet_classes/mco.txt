@@ -1,5 +1,6 @@
 pc_mco_librarium = {
  entity = "relic_world"
+ picture = "pc_relic"
  entity_scale = @planet_standard_scale
  icon = GFX_planet_type_nuked
  icon_large = GFX_planet_type_nuked_big

@@ -1,18 +1,25 @@
 district_mco_cooling = {
  icon = district_generator
+ gridbox = district_generator
+ district_background = district_generator
+ custom_gui = planet_district_entry_width_1
+ zone_slots = { slot_mco_cooling }
  base_buildtime = 240
  is_uncapped = {}
- potential = { is_planet_class = pc_mco_librarium }
+ show_on_uncolonized = { is_planet_class = pc_mco_librarium }
+ potential = { exists = owner uses_district_set = standard is_planet_class = pc_mco_librarium }
  resources = {
   category = planet_districts
   cost = { minerals = 400 }
   upkeep = { energy = 2 }
  }
  on_built = {
+  log = "MCO cooling built [This.GetName]"
   change_variable = { which = mco_cooling value = 5 }
   mco_refresh = yes
  }
  on_destroy = {
+  log = "MCO cooling removed [This.GetName]"
   change_variable = { which = mco_cooling value = -5 }
   mco_refresh = yes
  }
