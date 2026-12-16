@@ -1,0 +1,21 @@
+# Planet scope. Check both the system's borders and its starbase.
+mco_held = {
+ solar_system = {
+  is_owned_by = $EMPIRE$
+  exists = starbase
+  starbase = { is_controlled_by = $EMPIRE$ }
+ }
+}
+mco_target = {
+ OR = {
+  is_planet_class = pc_asteroid
+  is_planet_class = pc_ice_asteroid
+  is_planet_class = pc_rare_crystal_asteroid
+ }
+ NOT = { has_planet_flag = mco_busy }
+ NOT = { has_planet_flag = mco_echo }
+ OR = {
+  planet_size <= 3
+  $EMPIRE$ = { has_technology = tech_mco_asteroids }
+ }
+}

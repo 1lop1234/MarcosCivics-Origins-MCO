@@ -1,0 +1,8 @@
+tech_mco_asteroids = {
+ area = engineering
+ category = { voidcraft }
+ tier = 1
+ cost = 1000
+ weight = 100
+ potential = { has_origin = origin_mco_librarium }
+}

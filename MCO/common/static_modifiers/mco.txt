@@ -1,0 +1,8 @@
+mco_cool = { icon = "gfx/interface/icons/planet_modifiers/pm_arctic_planet.dds" icon_frame = 1 }
+mco_even = { icon = "gfx/interface/icons/planet_modifiers/pm_museum.dds" icon_frame = 2 }
+mco_hot = { icon = "gfx/interface/icons/planet_modifiers/pm_molten_planet.dds" icon_frame = 3 }
+mco_echo = { icon = "gfx/interface/icons/planet_modifiers/pm_museum.dds" icon_frame = 1 }
+mco_throttle = {
+ station_gatherers_produces_mult = -0.10
+ station_researchers_produces_mult = -0.10
+}

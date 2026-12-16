@@ -1,0 +1,53 @@
+# Planet scope. Heat is permanent until a damaged tower is repaired.
+mco_refresh = {
+ remove_modifier = mco_cool
+ remove_modifier = mco_even
+ remove_modifier = mco_hot
+ owner = { remove_modifier = mco_throttle }
+ if = {
+  limit = { check_variable = { which = mco_heat value > mco_cooling } }
+  add_modifier = { modifier = mco_hot days = -1 }
+  owner = { add_modifier = { modifier = mco_throttle days = -1 } }
+ }
+ else_if = {
+  limit = { check_variable = { which = mco_heat value = mco_cooling } }
+  add_modifier = { modifier = mco_even days = -1 }
+ }
+ else = { add_modifier = { modifier = mco_cool days = -1 } }
+}
+
+mco_roll = {
+ random_list = {
+  65 = {
+   random_list = {
+    1 = { add_deposit = d_physics_6 }
+    1 = { add_deposit = d_society_6 }
+    1 = { add_deposit = d_engineering_6 }
+   }
+  }
+  35 = {
+   if = {
+    limit = {
+     event_target:mco_empire = {
+      OR = {
+       is_machine_empire = yes
+       owner_species = { OR = { is_lithoid = yes is_robotic = yes } }
+      }
+     }
+    }
+    random_list = {
+     1 = { add_deposit = d_minerals_6 }
+     1 = { add_deposit = d_energy_6 }
+     1 = { add_deposit = d_mco_food_2 }
+    }
+   }
+   else = {
+    random_list = {
+     1 = { add_deposit = d_minerals_4 }
+     1 = { add_deposit = d_energy_4 }
+     1 = { add_deposit = d_food_4 }
+    }
+   }
+  }
+ }
+}

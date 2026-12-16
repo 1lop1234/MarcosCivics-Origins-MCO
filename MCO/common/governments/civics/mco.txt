@@ -1,0 +1,7 @@
+origin_mco_librarium = {
+ is_origin = yes
+ icon = "gfx/interface/icons/origins/origins_remnant.dds"
+ picture = GFX_origin_remnants
+ initializers = { mco_start }
+ random_weight = { base = 0 }
+}

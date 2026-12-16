@@ -1,0 +1,19 @@
+district_mco_cooling = {
+ icon = district_generator
+ base_buildtime = 240
+ is_uncapped = {}
+ potential = { is_planet_class = pc_mco_librarium }
+ resources = {
+  category = planet_districts
+  cost = { minerals = 400 }
+  upkeep = { energy = 2 }
+ }
+ on_built = {
+  change_variable = { which = mco_cooling value = 5 }
+  mco_refresh = yes
+ }
+ on_destroy = {
+  change_variable = { which = mco_cooling value = -5 }
+  mco_refresh = yes
+ }
+}

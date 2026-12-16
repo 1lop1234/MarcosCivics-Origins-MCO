@@ -1,0 +1,117 @@
+namespace = mco
+
+country_event = {
+ id = mco.1
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = { has_origin = origin_mco_librarium NOT = { has_country_flag = mco_ready } }
+ immediate = {
+  set_country_flag = mco_ready
+  capital_scope = {
+   change_pc = pc_mco_librarium
+   add_deposit = d_mco_stacks
+   add_deposit = d_mco_damage
+   set_variable = { which = mco_heat value = 2 }
+   set_variable = { which = mco_cooling value = 5 }
+   mco_refresh = yes
+  }
+  add_research_option = tech_mco_asteroids
+  country_event = { id = mco.2 days = 2 }
+ }
+}
+
+country_event = {
+ id = mco.2
+ is_triggered_only = yes
+ title = mco.2.name
+ desc = mco.2.desc
+ option = { name = mco.2.a }
+}
+
+country_event = {
+ id = mco.10
+ title = mco.10.name
+ desc = mco.10.desc
+ is_triggered_only = yes
+ option = {
+  name = mco.10.a
+  custom_tooltip = mco.10.tip
+  hidden_effect = {
+   if = {
+    limit = {
+     NOT = { has_country_flag = mco_project }
+     has_resource = { type = energy amount >= 100 }
+     event_target:mco_body = {
+      mco_held = { EMPIRE = event_target:mco_empire }
+      mco_target = { EMPIRE = event_target:mco_empire }
+     }
+    }
+    add_resource = { energy = -100 }
+    set_country_flag = mco_project
+    event_target:mco_body = { set_planet_flag = mco_busy }
+    country_event = { id = mco.11 days = 90 }
+   }
+   else = { country_event = { id = mco.13 } }
+  }
+ }
+}
+
+# Keep the chain on the initiating country so a lost target releases its slot.
+country_event = {
+ id = mco.11
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = { has_country_flag = mco_project }
+ immediate = {
+  if = {
+   limit = {
+    exists = event_target:mco_home
+    event_target:mco_home = { is_owned_by = root is_controlled_by = root is_planet_class = pc_mco_librarium }
+    exists = event_target:mco_body
+    event_target:mco_body = { has_planet_flag = mco_busy mco_held = { EMPIRE = event_target:mco_empire } }
+   }
+   event_target:mco_home = {
+    change_planet_size = 1
+    change_variable = { which = mco_heat value = 1 }
+    mco_refresh = yes
+   }
+   event_target:mco_body = { mco_roll = yes }
+   if = {
+    limit = { event_target:mco_body = { planet_size > 1 } }
+    event_target:mco_body = { change_planet_size = -1 }
+    country_event = { id = mco.11 days = 90 }
+   }
+   else = {
+    event_target:mco_body = {
+     remove_planet_flag = mco_busy
+     set_planet_flag = mco_echo
+     add_modifier = { modifier = mco_echo days = -1 }
+    }
+    remove_country_flag = mco_project
+    country_event = { id = mco.12 }
+   }
+  }
+  else = {
+   if = {
+    limit = { exists = event_target:mco_body }
+    event_target:mco_body = { remove_planet_flag = mco_busy }
+   }
+   remove_country_flag = mco_project
+   country_event = { id = mco.13 }
+  }
+ }
+}
+country_event = {
+ id = mco.12
+ is_triggered_only = yes
+ title = mco.12.name
+ desc = mco.12.desc
+ option = { name = OK }
+}
+country_event = {
+ id = mco.13
+ is_triggered_only = yes
+ title = mco.13.name
+ desc = mco.13.desc
+ option = { name = OK }
+}

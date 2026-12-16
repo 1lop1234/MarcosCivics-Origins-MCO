@@ -1,0 +1,34 @@
+mco_start = {
+ class = "sc_g"
+ usage = custom_empire
+ flags = { empire_home_system }
+ init_effect = {
+  every_neighbor_system = {
+   set_star_flag = empire_cluster
+   every_neighbor_system = { set_star_flag = empire_cluster }
+  }
+  generate_home_system_resources = yes
+ }
+ planet = { class = star size = 30 orbit_distance = 0 orbit_angle = 0 }
+ planet = { class = pc_molten size = 14 orbit_distance = 35 orbit_angle = 50 }
+ planet = {
+  home_planet = yes class = ideal_planet_class size = 20
+  orbit_distance = 40 orbit_angle = 100
+  deposit_blockers = none modifiers = none
+  init_effect = { prevent_anomaly = yes generate_empire_home_planet = yes }
+ }
+ planet = { class = pc_asteroid size = 3 orbit_distance = 30 orbit_angle = 70 init_effect = { prevent_anomaly = yes } }
+ planet = { class = pc_ice_asteroid size = 5 orbit_distance = 5 orbit_angle = 165 init_effect = { prevent_anomaly = yes } }
+ planet = { class = pc_barren size = 16 orbit_distance = 25 orbit_angle = 50 }
+ planet = { class = pc_gas_giant size = 24 orbit_distance = 35 orbit_angle = 90 }
+ neighbor_system = {
+  trigger = { num_guaranteed_colonies >= 1 }
+  hyperlane_jumps = { min = 1 max = 3 }
+  initializer = "neighbor_t1_first_colony"
+ }
+ neighbor_system = {
+  trigger = { num_guaranteed_colonies >= 2 }
+  hyperlane_jumps = { min = 1 max = 3 }
+  initializer = "neighbor_t1"
+ }
+}

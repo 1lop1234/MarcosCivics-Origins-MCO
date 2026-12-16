@@ -1,0 +1,26 @@
+decision_mco_start = {
+ icon = decision_dreamscaping
+ owned_planets_only = no
+ resources = { category = decisions }
+ potential = {
+  from = { has_origin = origin_mco_librarium }
+  mco_held = { EMPIRE = from }
+  mco_target = { EMPIRE = from }
+ }
+ allow = {
+  from = {
+   custom_tooltip = { fail_text = mco_slot_busy NOT = { has_country_flag = mco_project } }
+   has_resource = { type = energy amount >= 100 }
+   capital_scope = { is_planet_class = pc_mco_librarium }
+  }
+ }
+ effect = {
+  save_event_target_as = mco_body
+  from = {
+   save_event_target_as = mco_empire
+   capital_scope = { save_event_target_as = mco_home }
+   country_event = { id = mco.10 }
+  }
+ }
+ ai_weight = { weight = 0 }
+}
