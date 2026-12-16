@@ -46,14 +46,25 @@ for chain in ("mco_basics", "mco_large"):
     assert chain+"_title" in keys and chain+"_desc" in keys
     assert "event_chain = "+chain in all_code
 visible = [e for e in re.split(r"(?m)^country_event = ", all_code) if "title =" in e]
-assert len(visible) == 4 and all("picture =" in e for e in visible)
-out = root / "dist/MCO-0.1.1.zip"
+assert len(visible) == 5 and all("picture =" in e for e in visible)
+out = root / "dist/MCO-0.1.2.zip"
 out.parent.mkdir(exist_ok=True)
+# Isolate the diagnostic package from earlier launcher paths.
+folder = "MCO_012"
+entries = {f"{folder}/{p.relative_to(mod).as_posix()}": p.read_bytes()
+           for p in files if p.is_relative_to(mod)}
+entries[folder+".mod"] = entries[folder+"/descriptor.mod"] + f'path="mod/{folder}"\n'.encode()
 with ZipFile(out, "w", ZIP_DEFLATED) as archive:
-    for path in files:
-        archive.write(path, path.relative_to(root))
+    for name, data in entries.items():
+        archive.writestr(name, data)
 with ZipFile(out) as archive:
     assert archive.testzip() is None
-    for path in files:
-        assert archive.read(path.relative_to(root).as_posix()) == path.read_bytes()
-print(f"{out}: {len(files)} files, {len(events)} events, {len(keys)} English keys")
+    for name, data in entries.items():
+        assert archive.read(name) == data
+    origin = archive.read(folder+"/common/governments/civics/mco.txt").decode()
+    assert "origin_mco_librarium = {" in origin and "is_origin = yes" in origin
+    assert "origin_mco_librarium" in keys and "mco_start_NAME" in keys
+    assert "initializers = { mco_start }" in origin
+    assert archive.read(folder+"/common/solar_system_initializers/mco.txt").startswith(b"mco_start = {")
+    assert "mcoload.1.name" in keys and "mcoload.1.desc" in keys
+print(f"{out}: {len(files)} files, {len(events)} gameplay events plus load check, {len(keys)} English keys")

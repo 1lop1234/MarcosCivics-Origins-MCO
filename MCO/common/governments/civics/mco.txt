@@ -1,5 +1,8 @@
 origin_mco_librarium = {
  is_origin = yes
+ playable = { always = yes }
+ potential = { always = yes }
+ possible = { }
  icon = "gfx/interface/icons/origins/origins_remnant.dds"
  picture = GFX_origin_remnants
  initializers = { mco_start }

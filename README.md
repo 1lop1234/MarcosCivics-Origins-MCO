@@ -2,9 +2,11 @@
 
 A Stellaris mod project for a new planet class, an origin, events, and possible custom civic icons.
 
-## Playtest 0.1.1 · Stellaris 4.6.1
+## Playtest 0.1.2 · Stellaris 4.6.1
 
-Run `python3 tools/build.py` to validate file structure and build the ZIP. Extract its two entries directly into the Stellaris user mod directory, usually `Documents\Paradox Interactive\Stellaris\mod` on Windows. Check that `mod/MCO.mod` and `mod/MCO/descriptor.mod` exist. Enable MarcosCivics&Origins (MCO) by itself in a fresh playset. No ACOT dependency.
+Run `python3 tools/build.py` to validate file structure and build the ZIP. Extract its two entries directly into the Stellaris user mod directory, usually `Documents\Paradox Interactive\Stellaris\mod` on Windows. Check that `mod/MCO_012.mod` and `mod/MCO_012/descriptor.mod` exist. Enable MarcosCivics&Origins (MCO) 0.1.2 by itself in a fresh playset. No ACOT dependency.
+
+If The Librarium is absent, start a temporary non-Ironman game with a vanilla origin and run `event mcoload.1`. The version popup confirms the package loaded. An unknown event means the probe was not registered. Keep error.log and dlc_load.json from this run.
 
 Use a fresh game for this build. The starter Situation Log entry is added during empire initialization.
 

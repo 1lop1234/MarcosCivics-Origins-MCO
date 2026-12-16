@@ -88,3 +88,5 @@
  d_mco_mining_food_4_desc:0 "Recovered during digitization."
  d_mco_research_food_4:0 "Archived Food (+4)"
  d_mco_research_food_4_desc:0 "Recovered during digitization."
+ mcoload.1.name:0 "MCO 0.1.2 loaded"
+ mcoload.1.desc:0 "The game found the MCO event and its English text. This check makes no changes to your empire."

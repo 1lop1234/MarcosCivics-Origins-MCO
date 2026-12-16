@@ -1,0 +1,10 @@
+namespace = mcoload
+# Manual console probe for any player empire. No effects on the save.
+country_event = {
+ id = mcoload.1
+ is_triggered_only = yes
+ title = mcoload.1.name
+ desc = mcoload.1.desc
+ picture = GFX_evt_ancient_alien_temple
+ option = { name = OK }
+}
