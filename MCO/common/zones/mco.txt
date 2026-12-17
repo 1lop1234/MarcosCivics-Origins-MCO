@@ -4,7 +4,8 @@ zone_mco_pumps = {
  zone_sets = { mco_cooling }
  potential = { is_planet_class = pc_mco_librarium }
  resources = { category = planet_zones }
- max_buildings = 0
+ max_buildings = 1
+ included_buildings = { all }
 }
 
 # Offer an archive specialization in the existing urban slots for all authorities.
@@ -19,6 +20,117 @@ zone_mco_archive = {
   upkeep = { energy = 4 }
   produces = { unity = 4 }
  }
+ max_buildings = 3
+ included_buildings = { all }
+}
+
+zone_mco_radiators = {
+ icon = GFX_district_specialization_healthcare
+ base_buildtime = 240
+ potential = { is_planet_class = pc_mco_librarium }
+ zone_sets = { urban }
+ planet_limit = { base = 1 }
+ resources = {
+  category = planet_zones
+  cost = { minerals = 400 }
+  upkeep = { energy = 2 }
+ }
+ max_buildings = 3
+ included_buildings = { all }
+}
+
+zone_mco_servers = {
+ icon = GFX_district_specialization_physics
+ base_buildtime = 240
+ potential = { is_planet_class = pc_mco_librarium }
+ zone_sets = { urban }
+ planet_limit = { base = 1 }
+ resources = {
+  category = planet_zones
+  cost = { minerals = 400 }
+  upkeep = { energy = 5 }
+ }
+ country_modifier = { station_gatherers_produces_mult = 0.05 station_researchers_produces_mult = 0.05 }
+ max_buildings = 3
+ included_buildings = { all }
+}
+
+zone_mco_trade = {
+ icon = GFX_district_specialization_urban
+ base_buildtime = 240
+ potential = { is_planet_class = pc_mco_librarium }
+ zone_sets = { urban }
+ planet_limit = { base = 1 }
+ resources = {
+  category = planet_zones
+  cost = { minerals = 400 }
+  upkeep = { energy = 4 }
+  produces = { trade = 6 }
+ }
+ max_buildings = 3
+ included_buildings = { all }
+}
+
+zone_mco_diplomacy = {
+ icon = GFX_district_specialization_bureaucrat
+ base_buildtime = 240
+ potential = { is_planet_class = pc_mco_librarium }
+ zone_sets = { urban }
+ planet_limit = { base = 1 }
+ resources = {
+  category = planet_zones
+  cost = { minerals = 400 }
+  upkeep = { energy = 6 }
+ }
+ country_modifier = { diplo_weight_mult = 0.05 }
+ max_buildings = 3
+ included_buildings = { all }
+}
+
+zone_mco_fleet = {
+ icon = GFX_district_specialization_duelist
+ base_buildtime = 240
+ potential = { is_planet_class = pc_mco_librarium }
+ zone_sets = { urban }
+ planet_limit = { base = 1 }
+ resources = {
+  category = planet_zones
+  cost = { minerals = 400 }
+  upkeep = { energy = 6 }
+ }
+ country_modifier = { country_naval_cap_add = 12 }
+ max_buildings = 3
+ included_buildings = { all }
+}
+
+zone_mco_encrypt = {
+ icon = GFX_district_specialization_machine_replication
+ base_buildtime = 240
+ potential = { is_planet_class = pc_mco_librarium }
+ zone_sets = { urban }
+ planet_limit = { base = 1 }
+ resources = {
+  category = planet_zones
+  cost = { minerals = 400 }
+  upkeep = { energy = 6 }
+ }
+ country_modifier = { intel_encryption_add = 1 }
+ max_buildings = 3
+ included_buildings = { all }
+}
+
+zone_mco_decrypt = {
+ icon = GFX_district_specialization_physics
+ base_buildtime = 240
+ potential = { is_planet_class = pc_mco_librarium }
+ zone_sets = { urban }
+ planet_limit = { base = 1 }
+ resources = {
+  category = planet_zones
+  cost = { minerals = 400 }
+  upkeep = { energy = 6 }
+ }
+ country_modifier = { intel_decryption_add = 1 }
  max_buildings = 3
  included_buildings = { all }
 }

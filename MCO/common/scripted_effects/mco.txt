@@ -38,8 +38,6 @@ mco_roll = {
    set_planet_flag = mco_unassigned
   }
  }
- export_trigger_value_to_variable = { trigger = num_deposits variable = mco_before }
- log = "MCO roll [This.GetName] deposits before [This.mco_before]"
  random_list = {
   65 = {
    if = { limit = { has_planet_flag = mco_unassigned } set_planet_flag = mco_research }
@@ -75,22 +73,16 @@ mco_roll = {
   }
  }
  remove_planet_flag = mco_unassigned
- export_trigger_value_to_variable = { trigger = num_deposits variable = mco_after }
- log = "MCO roll [This.GetName] deposits after [This.mco_after]"
- if = {
-  limit = { check_variable = { which = mco_after value <= mco_before } }
-  log = "MCO WARNING deposit count did not increase on [This.GetName]"
- }
 }
 
 mco_add_yield = {
  if = {
   limit = { has_planet_flag = mco_research }
   add_deposit = d_mco_research_$YIELD$
-  log = "MCO research station [This.GetName] $YIELD$"
+  log = "MCO research station $YIELD$"
  }
  else = {
   add_deposit = d_mco_mining_$YIELD$
-  log = "MCO mining station [This.GetName] $YIELD$"
+  log = "MCO mining station $YIELD$"
  }
 }

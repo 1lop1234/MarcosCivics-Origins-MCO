@@ -2,9 +2,9 @@
 
 A Stellaris mod project for a new planet class, an origin, events, and possible custom civic icons.
 
-## Playtest 0.1.2 · Stellaris 4.6.1
+## Playtest 0.1.3 · Stellaris 4.6.1
 
-Run `python3 tools/build.py` to validate file structure and build the ZIP. Extract its two entries directly into the Stellaris user mod directory, usually `Documents\Paradox Interactive\Stellaris\mod` on Windows. Check that `mod/MCO_012.mod` and `mod/MCO_012/descriptor.mod` exist. Enable MarcosCivics&Origins (MCO) 0.1.2 by itself in a fresh playset. No ACOT dependency.
+Run `python3 tools/build.py` to validate file structure and build the ZIP. Extract its two entries directly into the Stellaris user mod directory, usually `Documents\Paradox Interactive\Stellaris\mod` on Windows. Check that `mod/MCO_013.mod` and `mod/MCO_013/descriptor.mod` exist. Enable MarcosCivics&Origins (MCO) 0.1.3 by itself in a fresh playset. No ACOT dependency.
 
 If The Librarium is absent, start a temporary non-Ironman game with a vanilla origin and run `event mcoload.1`. The version popup confirms the package loaded. An unknown event means the probe was not registered. Keep error.log and dlc_load.json from this run.
 
@@ -18,3 +18,9 @@ Use a fresh game for this build. The starter Situation Log entry is added during
 6. Before restarting, save game.log and error.log from Documents/Paradox Interactive/Stellaris/logs. Search game.log for MCO. Each cycle should log the target and deposit count before and after, plus station type and yield. If the count increases but no orbital yield appears, record the station type and its production tooltip. Test a save/reload and note whether anything changes.
 
 This prototype keeps the original asteroid at size 1 with a Digital Echo modifier. It uses one slot, one asteroid technology and a flat 10% overheating penalty. See [design notes](docs/librarium.md) for planned features. Static checks do not execute the game.
+
+### Checking 0.1.3
+
+Open an editable urban specialization slot in Central Nexuses (machine capital) or the equivalent city district. Look for Cultural Archive, Cooling Annex, Server Halls, Commercial Archive, Diplomatic Simulation, Fleet Simulation, Encryption and Codebreaking. These are prototype flat bonuses. Cooling Annex reconciles on the monthly pulse. Coolant Pumps is the default for the separate Cooling Towers district.
+
+Use a fresh asteroid. The cycle log should show the deposit count increasing by one each quarter. A failed count check ends the project, releases the slot and refunds 100 energy without charging heat or shrinking the asteroid for that tick. Previous echoes are unchanged.

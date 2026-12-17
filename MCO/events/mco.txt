@@ -73,26 +73,41 @@ country_event = {
     exists = event_target:mco_body
     event_target:mco_body = { has_planet_flag = mco_busy mco_held = { EMPIRE = event_target:mco_empire } }
    }
-   event_target:mco_home = {
-    change_planet_size = 1
-    change_variable = { which = mco_heat value = 1 }
-    mco_refresh = yes
+   # Keep dynamic log strings in events, outside the scripted-effect macro parser.
+   event_target:mco_body = {
+    export_trigger_value_to_variable = { trigger = num_deposits variable = mco_before }
+    mco_roll = yes
+    export_trigger_value_to_variable = { trigger = num_deposits variable = mco_after }
+    log = "MCO cycle [This.GetName] deposits [This.mco_before] -> [This.mco_after]"
    }
-   log = "MCO cycle [mco_body.GetName] for [Root.GetName]"
-   event_target:mco_body = { mco_roll = yes }
    if = {
-    limit = { event_target:mco_body = { planet_size > 1 } }
-    event_target:mco_body = { change_planet_size = -1 }
-    country_event = { id = mco.11 days = 90 }
+    limit = { event_target:mco_body = { check_variable = { which = mco_after value > mco_before } } }
+    event_target:mco_home = {
+     change_planet_size = 1
+     change_variable = { which = mco_heat value = 1 }
+     mco_refresh = yes
+    }
+    if = {
+     limit = { event_target:mco_body = { planet_size > 1 } }
+     event_target:mco_body = { change_planet_size = -1 }
+     country_event = { id = mco.11 days = 90 }
+    }
+    else = {
+     event_target:mco_body = {
+      remove_planet_flag = mco_busy
+      set_planet_flag = mco_echo
+      add_modifier = { modifier = mco_echo days = -1 }
+     }
+     remove_country_flag = mco_project
+     country_event = { id = mco.12 }
+    }
    }
    else = {
-    event_target:mco_body = {
-     remove_planet_flag = mco_busy
-     set_planet_flag = mco_echo
-     add_modifier = { modifier = mco_echo days = -1 }
-    }
+    log = "MCO WARNING no deposit on [mco_body.GetName]. Project slot released."
+    event_target:mco_body = { remove_planet_flag = mco_busy }
     remove_country_flag = mco_project
-    country_event = { id = mco.12 }
+    add_resource = { energy = 100 }
+    country_event = { id = mco.14 }
    }
   }
   else = {
@@ -132,4 +147,46 @@ country_event = {
   NOT = { has_event_chain = mco_large }
  }
  immediate = { begin_event_chain = { event_chain = mco_large target = root } }
+}
+
+# Reconcile removal as well as construction, without refreshing unchanged capitals.
+country_event = {
+ id = mco.21
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  capital_scope = { is_planet_class = pc_mco_librarium }
+ }
+ immediate = {
+  capital_scope = {
+   if = {
+    limit = {
+     has_zone = { zone = zone_mco_radiators }
+     NOT = { has_planet_flag = mco_radiators }
+    }
+    set_planet_flag = mco_radiators
+    change_variable = { which = mco_cooling value = 5 }
+    mco_refresh = yes
+   }
+   else_if = {
+    limit = {
+     has_planet_flag = mco_radiators
+     NOT = { has_zone = { zone = zone_mco_radiators } }
+    }
+    remove_planet_flag = mco_radiators
+    change_variable = { which = mco_cooling value = -5 }
+    mco_refresh = yes
+   }
+  }
+ }
+}
+
+country_event = {
+ id = mco.14
+ is_triggered_only = yes
+ title = mco.14.name
+ desc = mco.14.desc
+ picture = GFX_evt_in_the_dark
+ option = { name = OK }
 }

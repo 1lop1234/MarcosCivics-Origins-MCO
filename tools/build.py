@@ -29,7 +29,7 @@ assert len(keys) == len(set(keys)) == len(loc.splitlines())-1
 for key in re.findall(r'(?:title|desc|name|custom_tooltip|fail_text)\s*=\s*(mco[\w.]+)', all_code):
     assert key in keys, key
 events = re.findall(r'(?m)^country_event\s*=\s*\{\s*id\s*=\s*(mco\.\d+)', all_code)
-assert len(events) == len(set(events)) == 7
+assert len(events) == len(set(events)) == 9
 assert set(re.findall(r'mco\.\d+', all_code)) == set(events)
 for key in re.findall(r'(?:add_deposit|modifier|initializer|change_pc|add_research_option)\s*=\s*((?:\w+_)?mco\w*)', all_code):
     if key in {"d_mco_research_", "d_mco_mining_"}:
@@ -46,11 +46,19 @@ for chain in ("mco_basics", "mco_large"):
     assert chain+"_title" in keys and chain+"_desc" in keys
     assert "event_chain = "+chain in all_code
 visible = [e for e in re.split(r"(?m)^country_event = ", all_code) if "title =" in e]
-assert len(visible) == 5 and all("picture =" in e for e in visible)
-out = root / "dist/MCO-0.1.2.zip"
+assert len(visible) == 6 and all("picture =" in e for e in visible)
+# Scripted effects parse square brackets as macro syntax. Log dynamic values in events.
+for path in (mod/"common/scripted_effects").glob("*.txt"):
+    assert not re.search(r'log\s*=\s*"[^"\n]*\[', path.read_text()), path
+zones = (mod/"common/zones/mco.txt").read_text()
+for name, block in re.findall(r"^(zone_mco_\w+) = \{(.*?)^\}", zones, re.M | re.S):
+    assert "included_buildings =" in block, name
+    assert name in keys and name+"_desc" in keys, name
+assert zones.count("zone_sets = { urban }") == 8
+out = root / "dist/MCO-0.1.3.zip"
 out.parent.mkdir(exist_ok=True)
 # Isolate the diagnostic package from earlier launcher paths.
-folder = "MCO_012"
+folder = "MCO_013"
 entries = {f"{folder}/{p.relative_to(mod).as_posix()}": p.read_bytes()
            for p in files if p.is_relative_to(mod)}
 entries[folder+".mod"] = entries[folder+"/descriptor.mod"] + f'path="mod/{folder}"\n'.encode()
