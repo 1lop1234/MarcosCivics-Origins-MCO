@@ -1,9 +1,17 @@
 # The district modifier counts completed levels, excluding queued construction.
 mco_refresh = {
- export_modifier_to_variable = { modifier = mco_cooling_capacity variable = mco_cooling }
- change_variable = { which = mco_cooling value = 5 }
+ mco_count_cooling = yes
+ set_variable = { which = mco_cooling value = mco_current }
  set_variable = { which = mco_margin value = mco_cooling }
  subtract_variable = { which = mco_margin value = mco_heat }
+ # Compare the gap to heat demand. A floor avoids division by zero.
+ set_variable = { which = mco_demand value = mco_heat }
+ if = {
+  limit = { check_variable = { which = mco_demand value < 1 } }
+  set_variable = { which = mco_demand value = 1 }
+ }
+ multiply_variable = { which = mco_margin value = 100 }
+ divide_variable = { which = mco_margin value = mco_demand }
  remove_modifier = mco_freeze
  owner = { remove_modifier = mco_output_freeze }
  remove_modifier = mco_chill
@@ -18,37 +26,36 @@ mco_refresh = {
  owner = { remove_modifier = mco_output_hot }
  remove_modifier = mco_even
  if = {
-  limit = { check_variable = { which = mco_margin value >= 25 } }
+  limit = { check_variable = { which = mco_margin value >= 50 } }
   add_modifier = { modifier = mco_freeze days = -1 }
   owner = { add_modifier = { modifier = mco_output_freeze days = -1 } }
  }
  else_if = {
-  limit = { check_variable = { which = mco_margin value >= 10 } }
+  limit = { check_variable = { which = mco_margin value >= 25 } }
   add_modifier = { modifier = mco_chill days = -1 }
   owner = { add_modifier = { modifier = mco_output_chill days = -1 } }
  }
  else_if = {
-  limit = { check_variable = { which = mco_margin value > 0 } }
+  limit = { check_variable = { which = mco_margin value >= 10 } }
   add_modifier = { modifier = mco_cool days = -1 }
   owner = { add_modifier = { modifier = mco_output_cool days = -1 } }
  }
  else_if = {
-  limit = { check_variable = { which = mco_margin value <= -25 } }
+  limit = { check_variable = { which = mco_margin value <= -40 } }
   add_modifier = { modifier = mco_critical days = -1 }
   owner = { add_modifier = { modifier = mco_output_critical days = -1 } }
  }
  else_if = {
-  limit = { check_variable = { which = mco_margin value <= -10 } }
+  limit = { check_variable = { which = mco_margin value <= -15 } }
   add_modifier = { modifier = mco_warm days = -1 }
   owner = { add_modifier = { modifier = mco_output_warm days = -1 } }
  }
  else_if = {
-  limit = { check_variable = { which = mco_margin value < 0 } }
+  limit = { check_variable = { which = mco_margin value <= -5 } }
   add_modifier = { modifier = mco_hot days = -1 }
   owner = { add_modifier = { modifier = mco_output_hot days = -1 } }
  }
- else_if = {
-  limit = { check_variable = { which = mco_margin value = 0 } }
+ else = {
   add_modifier = { modifier = mco_even days = -1 }
  }
 }
@@ -75,40 +82,7 @@ mco_roll = {
    set_planet_flag = mco_unassigned
   }
  }
- random_list = {
-  65 = {
-   if = { limit = { has_planet_flag = mco_unassigned } set_planet_flag = mco_research }
-   random_list = {
-    1 = { mco_add_yield = { YIELD = physics_6 } }
-    1 = { mco_add_yield = { YIELD = society_6 } }
-    1 = { mco_add_yield = { YIELD = engineering_6 } }
-   }
-  }
-  35 = {
-   if = {
-    limit = {
-     event_target:mco_empire = {
-      OR = {
-       is_machine_empire = yes
-       owner_species = { OR = { is_lithoid = yes is_robotic = yes } }
-      }
-     }
-    }
-    random_list = {
-     1 = { mco_add_yield = { YIELD = minerals_6 } }
-     1 = { mco_add_yield = { YIELD = energy_6 } }
-     1 = { mco_add_yield = { YIELD = food_2 } }
-    }
-   }
-   else = {
-    random_list = {
-     1 = { mco_add_yield = { YIELD = minerals_4 } }
-     1 = { mco_add_yield = { YIELD = energy_4 } }
-     1 = { mco_add_yield = { YIELD = food_4 } }
-    }
-   }
-  }
- }
+ mco_choose_yield = yes
  remove_planet_flag = mco_unassigned
 }
 
@@ -121,5 +95,43 @@ mco_add_yield = {
  else = {
   add_deposit = d_mco_mining_$YIELD$
   log = "MCO mining station $YIELD$"
+ }
+}
+
+
+# Called once for each accepted choice. Mode and heat belong to the target.
+mco_begin = {
+ if = {
+  limit = {
+   mco_slot_available = yes
+   has_resource = { type = energy amount >= 100 }
+   event_target:mco_body = {
+    mco_held = { EMPIRE = event_target:mco_empire }
+    mco_target = { EMPIRE = event_target:mco_empire }
+   }
+  }
+  add_resource = { energy = -100 }
+  change_variable = { which = mco_active value = 1 }
+  event_target:mco_body = {
+   set_planet_flag = mco_busy
+   set_planet_flag = mco_mode_$MODE$
+   set_variable = { which = mco_step_heat value = $HEAT$ }
+  }
+  country_event = { id = mco.11 days = 90 }
+ }
+ else = { country_event = { id = mco.13 } }
+}
+
+mco_release = {
+ if = {
+  limit = { exists = event_target:mco_body }
+  event_target:mco_body = {
+   remove_planet_flag = mco_busy
+   mco_clear_mode = yes
+  }
+ }
+ if = {
+  limit = { check_variable = { which = mco_active value > 0 } }
+  change_variable = { which = mco_active value = -1 }
  }
 }

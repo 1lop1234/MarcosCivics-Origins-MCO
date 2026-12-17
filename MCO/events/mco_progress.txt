@@ -1,0 +1,317 @@
+country_event = {
+ id = mco.100
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_asteroids
+  NOT = { has_event_chain = mco_large }
+ }
+ title = mco.100.name
+ desc = mco.100.desc
+ picture = GFX_evt_asteroid_approaching_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_large target = root }
+  add_research_option = tech_mco_planets
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.101
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_planets
+  NOT = { has_event_chain = mco_planets }
+ }
+ title = mco.101.name
+ desc = mco.101.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_planets target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.102
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_rock10
+  NOT = { has_event_chain = mco_rock10 }
+ }
+ title = mco.102.name
+ desc = mco.102.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_rock10 target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.103
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_rock15
+  NOT = { has_event_chain = mco_rock15 }
+ }
+ title = mco.103.name
+ desc = mco.103.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_rock15 target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.104
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_rock20
+  NOT = { has_event_chain = mco_rock20 }
+ }
+ title = mco.104.name
+ desc = mco.104.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_rock20 target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.105
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_rockall
+  NOT = { has_event_chain = mco_rockall }
+ }
+ title = mco.105.name
+ desc = mco.105.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_rockall target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.106
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_gas
+  NOT = { has_event_chain = mco_gas }
+ }
+ title = mco.106.name
+ desc = mco.106.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_gas target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.107
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_stars
+  NOT = { has_event_chain = mco_stars }
+ }
+ title = mco.107.name
+ desc = mco.107.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_stars target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.108
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_bright
+  NOT = { has_event_chain = mco_bright }
+ }
+ title = mco.108.name
+ desc = mco.108.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_bright target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.109
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_remnants
+  NOT = { has_event_chain = mco_remnants }
+ }
+ title = mco.109.name
+ desc = mco.109.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_remnants target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.110
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_holes
+  NOT = { has_event_chain = mco_holes }
+ }
+ title = mco.110.name
+ desc = mco.110.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_holes target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.111
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_focus
+  NOT = { has_event_chain = mco_focus }
+ }
+ title = mco.111.name
+ desc = mco.111.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_focus target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.112
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_precise
+  NOT = { has_event_chain = mco_precise }
+ }
+ title = mco.112.name
+ desc = mco.112.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_precise target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.113
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_industry
+  NOT = { has_event_chain = mco_industry }
+ }
+ title = mco.113.name
+ desc = mco.113.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_industry target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.114
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_strategic
+  NOT = { has_event_chain = mco_strategic }
+ }
+ title = mco.114.name
+ desc = mco.114.desc
+ picture = GFX_evt_alien_planet
+ immediate = {
+  begin_event_chain = { event_chain = mco_strategic target = root }
+ }
+ option = { name = OK }
+}
+country_event = {
+ id = mco.10
+ title = mco.10.name
+ desc = mco.10.desc
+ picture = GFX_evt_asteroid_approaching_planet
+ is_triggered_only = yes
+ option = {
+  name = mco_pick_random
+  hidden_effect = { mco_begin = { MODE = random HEAT = 1 } }
+ }
+ option = {
+  name = mco_pick_science
+  trigger = { has_technology = tech_mco_focus }
+  hidden_effect = { mco_begin = { MODE = science HEAT = 2 } }
+ }
+ option = {
+  name = mco_pick_basic
+  trigger = { has_technology = tech_mco_focus }
+  hidden_effect = { mco_begin = { MODE = basic HEAT = 2 } }
+ }
+ option = {
+  name = mco_pick_physics
+  trigger = { has_technology = tech_mco_precise }
+  hidden_effect = { mco_begin = { MODE = physics HEAT = 3 } }
+ }
+ option = {
+  name = mco_pick_society
+  trigger = { has_technology = tech_mco_precise }
+  hidden_effect = { mco_begin = { MODE = society HEAT = 3 } }
+ }
+ option = {
+  name = mco_pick_engineering
+  trigger = { has_technology = tech_mco_precise }
+  hidden_effect = { mco_begin = { MODE = engineering HEAT = 3 } }
+ }
+ option = {
+  name = mco_pick_minerals
+  trigger = { has_technology = tech_mco_precise }
+  hidden_effect = { mco_begin = { MODE = minerals HEAT = 3 } }
+ }
+ option = {
+  name = mco_pick_energy
+  trigger = { has_technology = tech_mco_precise }
+  hidden_effect = { mco_begin = { MODE = energy HEAT = 3 } }
+ }
+ option = {
+  name = mco_pick_food
+  trigger = { has_technology = tech_mco_precise }
+  hidden_effect = { mco_begin = { MODE = food HEAT = 3 } }
+ }
+ option = {
+  name = mco_pick_alloys
+  trigger = { has_technology = tech_mco_industry }
+  hidden_effect = { mco_begin = { MODE = alloys HEAT = 4 } }
+ }
+ option = {
+  name = mco_pick_goods
+  trigger = { has_technology = tech_mco_industry }
+  hidden_effect = { mco_begin = { MODE = goods HEAT = 4 } }
+ }
+ option = {
+  name = mco_pick_gas
+  trigger = { has_technology = tech_mco_strategic has_technology = tech_mine_exotic_gases }
+  hidden_effect = { mco_begin = { MODE = gas HEAT = 5 } }
+ }
+ option = {
+  name = mco_pick_motes
+  trigger = { has_technology = tech_mco_strategic has_technology = tech_mine_volatile_motes }
+  hidden_effect = { mco_begin = { MODE = motes HEAT = 5 } }
+ }
+ option = {
+  name = mco_pick_crystals
+  trigger = { has_technology = tech_mco_strategic has_technology = tech_mine_rare_crystals }
+  hidden_effect = { mco_begin = { MODE = crystals HEAT = 5 } }
+ }
+}

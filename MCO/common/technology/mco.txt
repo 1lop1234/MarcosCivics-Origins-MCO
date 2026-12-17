@@ -3,18 +3,228 @@ tech_mco_asteroids = {
  icon = "tech_space_mining_1"
  category = { voidcraft }
  tier = 1
- cost = 500
+ cost = 1000
  weight = 100
+ prerequisites = {  }
  potential = { has_origin = origin_mco_librarium }
 }
-
 tech_mco_planets = {
+ area = engineering
+ icon = "tech_space_mining_1"
+ category = { voidcraft }
+ tier = 1
+ cost = 1500
+ weight = 100
+ prerequisites = { tech_mco_asteroids }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_rock10 = {
+ area = engineering
+ icon = "tech_space_mining_1"
+ category = { voidcraft }
+ tier = 1
+ cost = 2000
+ weight = 100
+ prerequisites = { tech_mco_planets }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_rock15 = {
  area = engineering
  icon = "tech_space_mining_2"
  category = { voidcraft }
- tier = 1
- cost = 1000
+ tier = 2
+ cost = 3500
+ weight = 100
+ prerequisites = { tech_mco_rock10 }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_rock20 = {
+ area = engineering
+ icon = "tech_space_mining_2"
+ category = { voidcraft }
+ tier = 2
+ cost = 5000
+ weight = 100
+ prerequisites = { tech_mco_rock15 }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_rockall = {
+ area = engineering
+ icon = "tech_space_mining_3"
+ category = { voidcraft }
+ tier = 3
+ cost = 8000
+ weight = 100
+ prerequisites = { tech_mco_rock20 }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_gas = {
+ area = engineering
+ icon = "tech_space_mining_4"
+ category = { voidcraft }
+ tier = 4
+ cost = 14000
+ weight = 100
+ prerequisites = { tech_mco_rockall }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_stars = {
+ area = engineering
+ icon = "tech_space_mining_5"
+ category = { voidcraft }
+ tier = 5
+ cost = 20000
+ weight = 100
+ prerequisites = { tech_mco_gas tech_mega_engineering }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_bright = {
+ area = engineering
+ icon = "tech_space_mining_5"
+ category = { voidcraft }
+ tier = 5
+ cost = 26000
+ weight = 100
+ prerequisites = { tech_mco_stars }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_remnants = {
+ area = engineering
+ icon = "tech_space_mining_5"
+ category = { voidcraft }
+ tier = 5
+ cost = 32000
+ weight = 100
+ prerequisites = { tech_mco_bright }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_holes = {
+ area = engineering
+ icon = "tech_space_mining_5"
+ category = { voidcraft }
+ tier = 5
+ cost = 40000
+ weight = 100
+ prerequisites = { tech_mco_remnants }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_focus = {
+ area = engineering
+ icon = "tech_space_mining_3"
+ category = { voidcraft }
+ tier = 3
+ cost = 6000
+ weight = 100
+ prerequisites = { tech_mco_asteroids tech_cruisers }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_precise = {
+ area = engineering
+ icon = "tech_space_mining_4"
+ category = { voidcraft }
+ tier = 4
+ cost = 11000
+ weight = 100
+ prerequisites = { tech_mco_focus tech_battleships }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_industry = {
+ area = engineering
+ icon = "tech_space_mining_4"
+ category = { voidcraft }
+ tier = 4
+ cost = 14000
+ weight = 100
+ prerequisites = { tech_mco_precise }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_strategic = {
+ area = engineering
+ icon = "tech_space_mining_5"
+ category = { voidcraft }
+ tier = 5
+ cost = 18000
+ weight = 100
+ prerequisites = { tech_mco_industry }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_cold1 = {
+ area = engineering
+ icon = "tech_space_mining_2"
+ category = { voidcraft }
+ tier = 2
+ cost = 3000
  weight = 100
  prerequisites = { tech_mco_asteroids }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_cold2 = {
+ area = engineering
+ icon = "tech_space_mining_3"
+ category = { voidcraft }
+ tier = 3
+ cost = 7000
+ weight = 100
+ prerequisites = { tech_mco_cold1 }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_cold3 = {
+ area = engineering
+ icon = "tech_space_mining_4"
+ category = { voidcraft }
+ tier = 4
+ cost = 14000
+ weight = 100
+ prerequisites = { tech_mco_cold2 }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_parallel1 = {
+ area = engineering
+ icon = "tech_space_mining_1"
+ category = { voidcraft }
+ tier = 1
+ cost = 1500
+ weight = 100
+ prerequisites = { tech_mco_asteroids }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_parallel2 = {
+ area = engineering
+ icon = "tech_space_mining_2"
+ category = { voidcraft }
+ tier = 2
+ cost = 3500
+ weight = 100
+ prerequisites = { tech_mco_parallel1 }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_parallel3 = {
+ area = engineering
+ icon = "tech_space_mining_3"
+ category = { voidcraft }
+ tier = 3
+ cost = 7500
+ weight = 100
+ prerequisites = { tech_mco_parallel2 }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_parallel4 = {
+ area = engineering
+ icon = "tech_space_mining_4"
+ category = { voidcraft }
+ tier = 4
+ cost = 14000
+ weight = 100
+ prerequisites = { tech_mco_parallel3 }
+ potential = { has_origin = origin_mco_librarium }
+}
+tech_mco_parallel5 = {
+ area = engineering
+ icon = "tech_space_mining_5"
+ category = { voidcraft }
+ tier = 5
+ cost = 24000
+ weight = 100
+ prerequisites = { tech_mco_parallel4 }
  potential = { has_origin = origin_mco_librarium }
 }

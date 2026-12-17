@@ -6,6 +6,7 @@ country_event = {
  is_triggered_only = yes
  trigger = { has_origin = origin_mco_librarium NOT = { has_country_flag = mco_ready } }
  immediate = {
+  set_variable = { which = mco_active value = 0 }
   set_country_flag = mco_ready
   begin_event_chain = { event_chain = mco_basics target = root }
   capital_scope = {
@@ -30,48 +31,19 @@ country_event = {
  option = { name = mco.2.a }
 }
 
-country_event = {
- id = mco.10
- title = mco.10.name
- picture = GFX_evt_asteroid_approaching_planet
- desc = mco.10.desc
- is_triggered_only = yes
- option = {
-  name = mco.10.a
-  custom_tooltip = mco.10.tip
-  hidden_effect = {
-   if = {
-    limit = {
-     NOT = { has_country_flag = mco_project }
-     has_resource = { type = energy amount >= 100 }
-     event_target:mco_body = {
-      mco_held = { EMPIRE = event_target:mco_empire }
-      mco_target = { EMPIRE = event_target:mco_empire }
-     }
-    }
-    add_resource = { energy = -100 }
-    set_country_flag = mco_project
-    event_target:mco_body = { set_planet_flag = mco_busy }
-    country_event = { id = mco.11 days = 90 }
-   }
-   else = { country_event = { id = mco.13 } }
-  }
- }
-}
-
 # Keep the chain on the initiating country so a lost target releases its slot.
 country_event = {
  id = mco.11
  hide_window = yes
  is_triggered_only = yes
- trigger = { has_country_flag = mco_project }
+
  immediate = {
   if = {
    limit = {
     exists = event_target:mco_home
     event_target:mco_home = { is_owned_by = root is_controlled_by = root is_planet_class = pc_mco_librarium }
     exists = event_target:mco_body
-    event_target:mco_body = { has_planet_flag = mco_busy OR = { mco_rock = yes mco_small_planet = yes } mco_held = { EMPIRE = event_target:mco_empire } }
+    event_target:mco_body = { has_planet_flag = mco_busy mco_eligible = { EMPIRE = event_target:mco_empire } mco_held = { EMPIRE = event_target:mco_empire } }
    }
    # Keep dynamic log strings in events, outside the scripted-effect macro parser.
    event_target:mco_body = {
@@ -82,9 +54,17 @@ country_event = {
    }
    if = {
     limit = { event_target:mco_body = { check_variable = { which = mco_after value > mco_before } } }
+    event_target:mco_body = {
+     if = {
+      limit = { NOT = { is_variable_set = mco_step_heat } }
+      set_variable = { which = mco_step_heat value = 1 }
+     }
+     event_target:mco_home = {
+      change_variable = { which = mco_heat value = prev.mco_step_heat }
+     }
+    }
     event_target:mco_home = {
      change_planet_size = 1
-     change_variable = { which = mco_heat value = 1 }
      mco_refresh = yes
     }
     if = {
@@ -94,28 +74,22 @@ country_event = {
     }
     else = {
      event_target:mco_body = {
-      remove_planet_flag = mco_busy
       set_planet_flag = mco_echo
       add_modifier = { modifier = mco_echo days = -1 }
      }
-     remove_country_flag = mco_project
+     mco_release = yes
      country_event = { id = mco.12 }
     }
    }
    else = {
     log = "MCO WARNING no deposit on [mco_body.GetName]. Project slot released."
-    event_target:mco_body = { remove_planet_flag = mco_busy }
-    remove_country_flag = mco_project
+    mco_release = yes
     add_resource = { energy = 100 }
     country_event = { id = mco.14 }
    }
   }
   else = {
-   if = {
-    limit = { exists = event_target:mco_body }
-    event_target:mco_body = { remove_planet_flag = mco_busy }
-   }
-   remove_country_flag = mco_project
+   mco_release = yes
    country_event = { id = mco.13 }
   }
  }
@@ -138,37 +112,6 @@ country_event = {
 }
 
 country_event = {
- id = mco.20
- title = mco.20.name
- desc = mco.20.desc
- picture = GFX_evt_asteroid_approaching_planet
- is_triggered_only = yes
- trigger = {
-  has_origin = origin_mco_librarium
-  last_increased_tech = tech_mco_asteroids
-  NOT = { has_event_chain = mco_large }
- }
- immediate = {
-  begin_event_chain = { event_chain = mco_large target = root }
-  add_research_option = tech_mco_planets
- }
- option = { name = OK }
-}
-country_event = {
- id = mco.22
- title = mco.22.name
- desc = mco.22.desc
- picture = GFX_evt_alien_planet
- is_triggered_only = yes
- trigger = {
-  has_origin = origin_mco_librarium
-  last_increased_tech = tech_mco_planets
-  NOT = { has_event_chain = mco_planets }
- }
- immediate = { begin_event_chain = { event_chain = mco_planets target = root } }
- option = { name = OK }
-}
-country_event = {
  id = mco.21
  hide_window = yes
  is_triggered_only = yes
@@ -178,10 +121,15 @@ country_event = {
  }
  immediate = {
   capital_scope = {
-   export_modifier_to_variable = { modifier = mco_cooling_capacity variable = mco_current }
-   change_variable = { which = mco_current value = 5 }
+   mco_count_cooling = yes
    if = {
-    limit = { NOT = { check_variable = { which = mco_current value = mco_cooling } } }
+    limit = {
+     OR = {
+      NOT = { has_planet_flag = mco_relative }
+      NOT = { check_variable = { which = mco_current value = mco_cooling } }
+     }
+    }
+    set_planet_flag = mco_relative
     mco_refresh = yes
    }
   }

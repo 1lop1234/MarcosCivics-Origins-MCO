@@ -14,21 +14,26 @@ for kind, base, resource, amount in deposits:
 
 ops = {'>=':operator.ge, '>':operator.gt, '<=':operator.le, '<':operator.lt, '=':operator.eq}
 bands = re.findall(r'which = mco_margin value ([<>=]+) (-?\d+) \} \}\s+add_modifier = \{ modifier = mco_(\w+)',read('scripted_effects'))
-assert len(bands)==7
-for margin in range(-150,151):
-    name = next(name for op, threshold, name in bands if ops[op](margin,int(threshold)))
-    expected = (10 if margin>=25 else 5 if margin>=10 else 2 if margin>0 else
-                0 if margin==0 else -5 if margin>-10 else -15 if margin>-25 else -30)
-    if name=='even':
-        assert expected==0
-    else:
-        block = read('static_modifiers').split('mco_output_'+name+' = {')[1].split('}')[0]
-        for station in ('gatherers','researchers'):
-            assert f'station_{station}_produces_mult = {expected/100}\n' in block
+assert len(bands)==6
+def output(cooling,heat):
+    margin = 100*(cooling-heat)/max(1,heat)
+    name = next((name for op, threshold, name in bands if ops[op](margin,int(threshold))),"even")
+    if name=="even":
+        return 0
+    block = read('static_modifiers').split('mco_output_'+name+' = {')[1].split('}')[0]
+    values = [float(x) for x in re.findall(r'station_(?:gatherers|researchers)_produces_mult = ([-.\d]+)',block)]
+    assert len(values)==2 and values[0]==values[1]
+    return round(values[0]*100)
+for scale in (1,10,100):
+    for v in range(201):
+        expected = (10 if v>=150 else 5 if v>=125 else 2 if v>=110 else
+                    0 if v>95 else -5 if v>85 else -15 if v>60 else -30)
+        assert output(v*scale,100*scale)==expected
+assert output(10000,10010)==0 and output(5,0)==10
+assert 'divide_variable = { which = mco_margin value = mco_demand }' in read('scripted_effects')
 assert 'district_planet_modifier = { mco_cooling_capacity = 5 }' in read('zones')
-events = (mod/'events/mco.txt').read_text().split('\ncountry_event = {')
-for tech in ('asteroids','planets'):
-    event, = [e for e in events if 'last_increased_tech = tech_mco_'+tech in e]
-    assert 'title =' in event and 'begin_event_chain' in event and 'hide_window' not in event
-    assert re.search(r'id = (mco\.\d+)',event)[1] in read('on_actions')
-print('18 yields, 301 temperature margins and both unlock notifications checked')
+gates=(mod/'common/scripted_triggers/mco_progress.txt').read_text()
+assert list(map(int,re.findall(r'planet_size <= (\d+)',gates)))==[3,5,10,15,20]
+assert list(map(int,re.findall(r'mco_active value < (\d+)',gates)))==[1,2,3,5,8,12]
+assert 'tech_mega_engineering' in read('technology')
+print('18 starting yields, 605 thermal cases, size limits and project capacities checked')

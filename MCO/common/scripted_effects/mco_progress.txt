@@ -1,0 +1,138 @@
+mco_count_cooling = {
+ export_modifier_to_variable = { modifier = mco_cooling_capacity variable = mco_current }
+ if = { limit = { owner = { has_technology = tech_mco_cold3 } } multiply_variable = { which = mco_current value = 8 } }
+ else_if = { limit = { owner = { has_technology = tech_mco_cold2 } } multiply_variable = { which = mco_current value = 4 } }
+ else_if = { limit = { owner = { has_technology = tech_mco_cold1 } } multiply_variable = { which = mco_current value = 2 } }
+ change_variable = { which = mco_current value = 5 }
+}
+mco_clear_mode = {
+ remove_planet_flag = mco_mode_random
+ remove_planet_flag = mco_mode_science
+ remove_planet_flag = mco_mode_basic
+ remove_planet_flag = mco_mode_physics
+ remove_planet_flag = mco_mode_society
+ remove_planet_flag = mco_mode_engineering
+ remove_planet_flag = mco_mode_minerals
+ remove_planet_flag = mco_mode_energy
+ remove_planet_flag = mco_mode_food
+ remove_planet_flag = mco_mode_alloys
+ remove_planet_flag = mco_mode_goods
+ remove_planet_flag = mco_mode_gas
+ remove_planet_flag = mco_mode_motes
+ remove_planet_flag = mco_mode_crystals
+}
+mco_science_station = {
+ if = { limit = { has_planet_flag = mco_unassigned } set_planet_flag = mco_research }
+}
+mco_choose_yield = {
+ if = {
+  limit = { has_planet_flag = mco_mode_science }
+  mco_random_science = yes
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_basic }
+  mco_random_basic = yes
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_physics }
+  mco_science_station = yes
+  mco_add_yield = { YIELD = physics_6 }
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_society }
+  mco_science_station = yes
+  mco_add_yield = { YIELD = society_6 }
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_engineering }
+  mco_science_station = yes
+  mco_add_yield = { YIELD = engineering_6 }
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_minerals }
+  mco_give_minerals = yes
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_energy }
+  mco_give_energy = yes
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_food }
+  mco_give_food = yes
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_alloys }
+  mco_add_yield = { YIELD = alloys }
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_goods }
+  mco_add_yield = { YIELD = goods }
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_gas }
+  mco_add_yield = { YIELD = gas }
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_motes }
+  mco_add_yield = { YIELD = motes }
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_mode_crystals }
+  mco_add_yield = { YIELD = crystals }
+ }
+ else = {
+  random_list = {
+   65 = { mco_random_science = yes }
+   35 = { mco_random_basic = yes }
+  }
+ }
+ remove_planet_flag = mco_unassigned
+}
+mco_random_science = {
+ mco_science_station = yes
+ random_list = {
+  1 = { mco_add_yield = { YIELD = physics_6 } }
+  1 = { mco_add_yield = { YIELD = society_6 } }
+  1 = { mco_add_yield = { YIELD = engineering_6 } }
+ }
+}
+mco_random_basic = {
+ random_list = {
+  1 = { mco_give_minerals = yes }
+  1 = { mco_give_energy = yes }
+  1 = { mco_give_food = yes }
+ }
+}
+mco_give_minerals = {
+ if = {
+  limit = {
+   event_target:mco_empire = {
+    OR = { is_machine_empire = yes owner_species = { OR = { is_lithoid = yes is_robotic = yes } } }
+   }
+  }
+  mco_add_yield = { YIELD = minerals_6 }
+ }
+ else = { mco_add_yield = { YIELD = minerals_4 } }
+}
+mco_give_energy = {
+ if = {
+  limit = {
+   event_target:mco_empire = {
+    OR = { is_machine_empire = yes owner_species = { OR = { is_lithoid = yes is_robotic = yes } } }
+   }
+  }
+  mco_add_yield = { YIELD = energy_6 }
+ }
+ else = { mco_add_yield = { YIELD = energy_4 } }
+}
+mco_give_food = {
+ if = {
+  limit = {
+   event_target:mco_empire = {
+    OR = { is_machine_empire = yes owner_species = { OR = { is_lithoid = yes is_robotic = yes } } }
+   }
+  }
+  mco_add_yield = { YIELD = food_2 }
+ }
+ else = { mco_add_yield = { YIELD = food_4 } }
+}

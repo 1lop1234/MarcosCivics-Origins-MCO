@@ -1,0 +1,1 @@
+on_tech_increased = { events = { mco.100 mco.101 mco.102 mco.103 mco.104 mco.105 mco.106 mco.107 mco.108 mco.109 mco.110 mco.111 mco.112 mco.113 mco.114 } }

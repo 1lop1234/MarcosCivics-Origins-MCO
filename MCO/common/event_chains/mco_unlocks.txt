@@ -1,0 +1,75 @@
+mco_large = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_asteroid_approaching_planet
+ situation_log_category = developments
+}
+mco_planets = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_rock10 = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_rock15 = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_rock20 = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_rockall = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_gas = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_stars = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_bright = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_remnants = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_holes = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_focus = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_precise = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_industry = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}
+mco_strategic = {
+ icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+ picture = GFX_evt_alien_planet
+ situation_log_category = developments
+}

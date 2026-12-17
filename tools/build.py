@@ -1,10 +1,24 @@
 """Check the MCO playtest and build a launcher-ready ZIP using Python 3."""
 import re
+import sys
+import shutil
+import tempfile
+from progression import generate, BASE, ACOT, RARE, EXOTIC
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
 mod = root / "MCO"
+acot = "--acot" in sys.argv
+suffix = "_ACOT" if acot else ""
+stage = tempfile.TemporaryDirectory()
+source = mod
+mod = shutil.copytree(source, Path(stage.name)/"MCO")
+generate(mod, acot)
+if not acot:
+    for path in mod.rglob("*"):
+        if path.is_file():
+            assert path.read_bytes() == (source/path.relative_to(mod)).read_bytes(), "Run python3 tools/progression.py"
 files = [root / "MCO.mod", *sorted(p for p in mod.rglob("*") if p.is_file())]
 scripts = []
 for path in files:
@@ -22,14 +36,18 @@ for path in files:
     scripts.append(clean)
 
 all_code = "\n".join(scripts)
-loc = (mod / "localisation/english/mco_l_english.yml").read_bytes()
-assert loc.startswith(b'\xef\xbb\xbfl_english:')
-keys = re.findall(r'^ ([\w.]+):0 ".*"$', loc.decode("utf-8-sig"), re.M)
-assert len(keys) == len(set(keys)) == len(loc.splitlines())-1
+keys = []
+for path in (mod/"localisation/english").glob("*.yml"):
+    loc = path.read_text(encoding="utf-8")
+    assert loc.startswith("\ufeffl_english:")
+    found = re.findall(r'^ ([\w.]+):0 ".*"$', loc, re.M)
+    assert len(found) == len(loc.splitlines())-1
+    keys.extend(found)
+assert len(set(keys)) == len(keys)
 for key in re.findall(r'(?:title|desc|name|custom_tooltip|fail_text)\s*=\s*(mco[\w.]+)', all_code):
     assert key in keys, key
 events = re.findall(r'(?m)^country_event\s*=\s*\{\s*id\s*=\s*(mco\.\d+)', all_code)
-assert len(events) == len(set(events)) == 10
+assert len(events) == len(set(events)) == (27 if acot else 23)
 assert set(re.findall(r'mco\.\d+', all_code)) == set(events)
 for key in re.findall(r'(?:add_deposit|modifier|initializer|change_pc|add_research_option)\s*=\s*((?:\w+_)?mco\w*)', all_code):
     if key in {"d_mco_research_", "d_mco_mining_"}:
@@ -37,7 +55,7 @@ for key in re.findall(r'(?:add_deposit|modifier|initializer|change_pc|add_resear
     assert re.search(r'(?m)^'+key+r'\s*=\s*\{',all_code), key
 assert (root/"MCO.mod").read_text() == (mod/"descriptor.mod").read_text() + 'path="mod/MCO"\n'
 yields = re.findall(r"YIELD = (\w+)", all_code)
-assert len(yields) == 9
+assert len(set(yields)) == 9 + len(RARE) + (len(EXOTIC) if acot else 0)
 for value in yields:
     for station in ("mining", "research"):
         key = f"d_mco_{station}_{value}"
@@ -46,7 +64,7 @@ for chain in ("mco_basics", "mco_large", "mco_planets"):
     assert chain+"_title" in keys and chain+"_desc" in keys
     assert "event_chain = "+chain in all_code
 visible = [e for e in re.split(r"(?m)^country_event = ", all_code) if "title =" in e]
-assert len(visible) == 8 and all("picture =" in e for e in visible)
+assert len(visible) == (25 if acot else 21) and all("picture =" in e for e in visible)
 # Scripted effects parse square brackets as macro syntax. Log dynamic values in events.
 for path in (mod/"common/scripted_effects").glob("*.txt"):
     assert not re.search(r'log\s*=\s*"[^"\n]*\[', path.read_text()), path
@@ -55,12 +73,25 @@ for name, block in re.findall(r"^(zone_mco_\w+) = \{(.*?)^\}", zones, re.M | re.
     assert "included_buildings =" in block, name
     assert name in keys and name+"_desc" in keys, name
 assert zones.count("zone_sets = { urban }") == 8
-out = root / "dist/MCO-0.1.4.zip"
+catalog = BASE + (ACOT if acot else [])
+assert set(re.findall(r"tech_mco_\w+",all_code)) == {"tech_mco_"+t[0] for t in catalog}
+assert acot == ("acot_sr_" in all_code)
+for key, _, tier, _, req, _ in catalog:
+    name="tech_mco_"+key
+    assert name in keys and name+"_desc" in keys
+    assert "has_technology = "+name in all_code, name
+    for dependency in req.split():
+        if not dependency.startswith("tech_"):
+            assert any(t[0]==dependency and t[2]<=tier for t in catalog)
+out = root / f"dist/MCO-0.1.5{suffix}.zip"
 out.parent.mkdir(exist_ok=True)
 # Isolate the diagnostic package from earlier launcher paths.
-folder = "MCO_014"
+folder = "MCO_015"+suffix
 entries = {f"{folder}/{p.relative_to(mod).as_posix()}": p.read_bytes()
            for p in files if p.is_relative_to(mod)}
+if acot:
+    descriptor = folder+"/descriptor.mod"
+    entries[descriptor] = entries[descriptor].replace(b'0.1.5"', b'0.1.5 ACOT"', 1)
 entries[folder+".mod"] = entries[folder+"/descriptor.mod"] + f'path="mod/{folder}"\n'.encode()
 with ZipFile(out, "w", ZIP_DEFLATED) as archive:
     for name, data in entries.items():
