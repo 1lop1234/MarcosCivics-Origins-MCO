@@ -3,7 +3,18 @@ tech_mco_asteroids = {
  icon = "tech_space_mining_1"
  category = { voidcraft }
  tier = 1
+ cost = 500
+ weight = 100
+ potential = { has_origin = origin_mco_librarium }
+}
+
+tech_mco_planets = {
+ area = engineering
+ icon = "tech_space_mining_2"
+ category = { voidcraft }
+ tier = 1
  cost = 1000
  weight = 100
+ prerequisites = { tech_mco_asteroids }
  potential = { has_origin = origin_mco_librarium }
 }

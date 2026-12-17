@@ -6,16 +6,28 @@ mco_held = {
   starbase = { is_controlled_by = $EMPIRE$ }
  }
 }
-mco_target = {
+mco_rock = {
  OR = {
   is_planet_class = pc_asteroid
   is_planet_class = pc_ice_asteroid
   is_planet_class = pc_rare_crystal_asteroid
  }
+}
+mco_small_planet = {
+ OR = { is_planet_class = pc_barren is_planet_class = pc_barren_cold }
+ planet_size <= 16
+ is_terraforming = no
+ has_anomaly = no
+ NOT = { exists = owner }
+}
+mco_target = {
  NOT = { has_planet_flag = mco_busy }
  NOT = { has_planet_flag = mco_echo }
  OR = {
-  planet_size <= 3
-  $EMPIRE$ = { has_technology = tech_mco_asteroids }
+  AND = {
+   mco_rock = yes
+   OR = { planet_size <= 3 $EMPIRE$ = { has_technology = tech_mco_asteroids } }
+  }
+  AND = { mco_small_planet = yes $EMPIRE$ = { has_technology = tech_mco_planets } }
  }
 }

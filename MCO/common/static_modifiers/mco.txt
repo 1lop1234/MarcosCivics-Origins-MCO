@@ -2,7 +2,31 @@ mco_cool = { icon = "gfx/interface/icons/planet_modifiers/pm_arctic_planet.dds" 
 mco_even = { icon = "gfx/interface/icons/planet_modifiers/pm_museum.dds" icon_frame = 2 }
 mco_hot = { icon = "gfx/interface/icons/planet_modifiers/pm_molten_planet.dds" icon_frame = 3 }
 mco_echo = { icon = "gfx/interface/icons/planet_modifiers/pm_museum.dds" icon_frame = 1 }
-mco_throttle = {
- station_gatherers_produces_mult = -0.10
- station_researchers_produces_mult = -0.10
+mco_freeze = { icon = "gfx/interface/icons/planet_modifiers/pm_arctic_planet.dds" icon_frame = 1 }
+mco_output_freeze = {
+ station_gatherers_produces_mult = 0.1
+ station_researchers_produces_mult = 0.1
+}
+mco_chill = { icon = "gfx/interface/icons/planet_modifiers/pm_arctic_planet.dds" icon_frame = 1 }
+mco_output_chill = {
+ station_gatherers_produces_mult = 0.05
+ station_researchers_produces_mult = 0.05
+}
+mco_output_cool = {
+ station_gatherers_produces_mult = 0.02
+ station_researchers_produces_mult = 0.02
+}
+mco_critical = { icon = "gfx/interface/icons/planet_modifiers/pm_molten_planet.dds" icon_frame = 3 }
+mco_output_critical = {
+ station_gatherers_produces_mult = -0.3
+ station_researchers_produces_mult = -0.3
+}
+mco_warm = { icon = "gfx/interface/icons/planet_modifiers/pm_molten_planet.dds" icon_frame = 3 }
+mco_output_warm = {
+ station_gatherers_produces_mult = -0.15
+ station_researchers_produces_mult = -0.15
+}
+mco_output_hot = {
+ station_gatherers_produces_mult = -0.05
+ station_researchers_produces_mult = -0.05
 }

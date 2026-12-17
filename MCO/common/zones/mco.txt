@@ -25,6 +25,7 @@ zone_mco_archive = {
 }
 
 zone_mco_radiators = {
+ district_planet_modifier = { mco_cooling_capacity = 5 }
  icon = GFX_district_specialization_healthcare
  base_buildtime = 240
  potential = { is_planet_class = pc_mco_librarium }

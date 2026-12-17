@@ -1,19 +1,56 @@
-# Planet scope. Heat is permanent until a damaged tower is repaired.
+# The district modifier counts completed levels, excluding queued construction.
 mco_refresh = {
+ export_modifier_to_variable = { modifier = mco_cooling_capacity variable = mco_cooling }
+ change_variable = { which = mco_cooling value = 5 }
+ set_variable = { which = mco_margin value = mco_cooling }
+ subtract_variable = { which = mco_margin value = mco_heat }
+ remove_modifier = mco_freeze
+ owner = { remove_modifier = mco_output_freeze }
+ remove_modifier = mco_chill
+ owner = { remove_modifier = mco_output_chill }
  remove_modifier = mco_cool
- remove_modifier = mco_even
+ owner = { remove_modifier = mco_output_cool }
+ remove_modifier = mco_critical
+ owner = { remove_modifier = mco_output_critical }
+ remove_modifier = mco_warm
+ owner = { remove_modifier = mco_output_warm }
  remove_modifier = mco_hot
- owner = { remove_modifier = mco_throttle }
+ owner = { remove_modifier = mco_output_hot }
+ remove_modifier = mco_even
  if = {
-  limit = { check_variable = { which = mco_heat value > mco_cooling } }
-  add_modifier = { modifier = mco_hot days = -1 }
-  owner = { add_modifier = { modifier = mco_throttle days = -1 } }
+  limit = { check_variable = { which = mco_margin value >= 25 } }
+  add_modifier = { modifier = mco_freeze days = -1 }
+  owner = { add_modifier = { modifier = mco_output_freeze days = -1 } }
  }
  else_if = {
-  limit = { check_variable = { which = mco_heat value = mco_cooling } }
+  limit = { check_variable = { which = mco_margin value >= 10 } }
+  add_modifier = { modifier = mco_chill days = -1 }
+  owner = { add_modifier = { modifier = mco_output_chill days = -1 } }
+ }
+ else_if = {
+  limit = { check_variable = { which = mco_margin value > 0 } }
+  add_modifier = { modifier = mco_cool days = -1 }
+  owner = { add_modifier = { modifier = mco_output_cool days = -1 } }
+ }
+ else_if = {
+  limit = { check_variable = { which = mco_margin value <= -25 } }
+  add_modifier = { modifier = mco_critical days = -1 }
+  owner = { add_modifier = { modifier = mco_output_critical days = -1 } }
+ }
+ else_if = {
+  limit = { check_variable = { which = mco_margin value <= -10 } }
+  add_modifier = { modifier = mco_warm days = -1 }
+  owner = { add_modifier = { modifier = mco_output_warm days = -1 } }
+ }
+ else_if = {
+  limit = { check_variable = { which = mco_margin value < 0 } }
+  add_modifier = { modifier = mco_hot days = -1 }
+  owner = { add_modifier = { modifier = mco_output_hot days = -1 } }
+ }
+ else_if = {
+  limit = { check_variable = { which = mco_margin value = 0 } }
   add_modifier = { modifier = mco_even days = -1 }
  }
- else = { add_modifier = { modifier = mco_cool days = -1 } }
 }
 
 # Bind all payouts to one collector. Prefer an existing station or deposit.

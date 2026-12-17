@@ -71,7 +71,7 @@ country_event = {
     exists = event_target:mco_home
     event_target:mco_home = { is_owned_by = root is_controlled_by = root is_planet_class = pc_mco_librarium }
     exists = event_target:mco_body
-    event_target:mco_body = { has_planet_flag = mco_busy mco_held = { EMPIRE = event_target:mco_empire } }
+    event_target:mco_body = { has_planet_flag = mco_busy OR = { mco_rock = yes mco_small_planet = yes } mco_held = { EMPIRE = event_target:mco_empire } }
    }
    # Keep dynamic log strings in events, outside the scripted-effect macro parser.
    event_target:mco_body = {
@@ -139,17 +139,35 @@ country_event = {
 
 country_event = {
  id = mco.20
- hide_window = yes
+ title = mco.20.name
+ desc = mco.20.desc
+ picture = GFX_evt_asteroid_approaching_planet
  is_triggered_only = yes
  trigger = {
   has_origin = origin_mco_librarium
   last_increased_tech = tech_mco_asteroids
   NOT = { has_event_chain = mco_large }
  }
- immediate = { begin_event_chain = { event_chain = mco_large target = root } }
+ immediate = {
+  begin_event_chain = { event_chain = mco_large target = root }
+  add_research_option = tech_mco_planets
+ }
+ option = { name = OK }
 }
-
-# Reconcile removal as well as construction, without refreshing unchanged capitals.
+country_event = {
+ id = mco.22
+ title = mco.22.name
+ desc = mco.22.desc
+ picture = GFX_evt_alien_planet
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  last_increased_tech = tech_mco_planets
+  NOT = { has_event_chain = mco_planets }
+ }
+ immediate = { begin_event_chain = { event_chain = mco_planets target = root } }
+ option = { name = OK }
+}
 country_event = {
  id = mco.21
  hide_window = yes
@@ -160,22 +178,10 @@ country_event = {
  }
  immediate = {
   capital_scope = {
+   export_modifier_to_variable = { modifier = mco_cooling_capacity variable = mco_current }
+   change_variable = { which = mco_current value = 5 }
    if = {
-    limit = {
-     has_zone = { zone = zone_mco_radiators }
-     NOT = { has_planet_flag = mco_radiators }
-    }
-    set_planet_flag = mco_radiators
-    change_variable = { which = mco_cooling value = 5 }
-    mco_refresh = yes
-   }
-   else_if = {
-    limit = {
-     has_planet_flag = mco_radiators
-     NOT = { has_zone = { zone = zone_mco_radiators } }
-    }
-    remove_planet_flag = mco_radiators
-    change_variable = { which = mco_cooling value = -5 }
+    limit = { NOT = { check_variable = { which = mco_current value = mco_cooling } } }
     mco_refresh = yes
    }
   }

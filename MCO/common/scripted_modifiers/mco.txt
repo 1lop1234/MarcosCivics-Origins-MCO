@@ -1,0 +1,5 @@
+mco_cooling_capacity = {
+ category = planet
+ good = yes
+ icon = mod_planet_max_districts_add
+}
