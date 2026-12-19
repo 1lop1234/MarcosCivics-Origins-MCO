@@ -1,0 +1,12 @@
+ambient_object = {
+ name = "mco_scan_object"
+ entity = "mco_scan_entity"
+ selectable = no
+ show_name = no
+}
+ambient_object = {
+ name = "mco_echo_object"
+ entity = "mco_echo_entity"
+ selectable = no
+ show_name = no
+}

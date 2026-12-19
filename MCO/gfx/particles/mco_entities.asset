@@ -1,0 +1,32 @@
+entity = {
+ name = "mco_scan_entity"
+ locator = { name = "root" }
+ cull_radius = 100
+ default_state = "idle"
+ state = {
+  name = "idle"
+  state_time = 5
+  event = {
+   time = 0
+   particle = "mco_scan_effect"
+   trigger_once = yes
+   keep_particle = yes
+  }
+ }
+}
+entity = {
+ name = "mco_echo_entity"
+ locator = { name = "root" }
+ cull_radius = 100
+ default_state = "idle"
+ state = {
+  name = "idle"
+  state_time = 5
+  event = {
+   time = 0
+   particle = "mco_echo_effect"
+   trigger_once = yes
+   keep_particle = yes
+  }
+ }
+}

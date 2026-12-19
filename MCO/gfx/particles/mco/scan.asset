@@ -1,0 +1,101 @@
+particle = {
+ name = "mco_scan_particles"
+ subsystem = {
+  name = "Sweep"
+  max_amount = 2
+  slave_particles = 0
+  sort = "depth"
+  emitter_type = "point"
+  local_space = yes
+  billboard = yes
+  texture = {
+   file = "gfx/particles/mco/scan.dds"
+   x = 1
+   y = 1
+   shader = "ParticleAdditive"
+  }
+  color = { x = 45 y = 219 z = 255 alpha = 185,fade }
+  position = { x = 0 y = 0 z = 0 }
+  start = 0
+  duration = -1
+  emitter_yaw = { 0 0 }
+  emitter_pitch = { 0 0 }
+  velocity_pitch = { 0 90 }
+  velocity_yaw = { 0 180 }
+  velocity = { 0 0 }
+  life = { 1.5 0 }
+  emission = 1
+  size = { 7 0 }
+  rotation = { 0 0 }
+  rotation_speed = { 42 0 }
+ }
+ subsystem = {
+  name = "Return"
+  max_amount = 2
+  slave_particles = 0
+  sort = "depth"
+  emitter_type = "point"
+  local_space = yes
+  billboard = yes
+  texture = {
+   file = "gfx/particles/mco/scan.dds"
+   x = 1
+   y = 1
+   shader = "ParticleAdditive"
+  }
+  color = { x = 60 y = 115 z = 245 alpha = 135,fade }
+  position = { x = 0 y = 0 z = 0 }
+  start = 0
+  duration = -1
+  emitter_yaw = { 0 0 }
+  emitter_pitch = { 0 0 }
+  velocity_pitch = { 0 90 }
+  velocity_yaw = { 0 180 }
+  velocity = { 0 0 }
+  life = { 1.5 0 }
+  emission = 1
+  size = { 5.8 0 }
+  rotation = { 0 0 }
+  rotation_speed = { -28 0 }
+ }
+ subsystem = {
+  name = "Packets"
+  max_amount = 24
+  slave_particles = 0
+  sort = "depth"
+  emitter_type = "point"
+  local_space = yes
+  billboard = yes
+  texture = {
+   file = "gfx/particles/mco/bit.dds"
+   x = 1
+   y = 1
+   shader = "ParticleAdditive"
+  }
+  color = { x = 55 y = 230 z = 255 alpha = 220,fade }
+  position = { x = 0 y = 0 z = 0 }
+  start = 0
+  duration = -1
+  emitter_yaw = { 0 0 }
+  emitter_pitch = { 0 0 }
+  velocity_pitch = { 0 90 }
+  velocity_yaw = { 0 180 }
+  velocity = { 2.6 0 }
+  life = { 2 0 }
+  emission = 12
+  size = { 0.34 0 }
+  rotation = { 0 0 }
+  rotation_speed = { 75 0 }
+ }
+ animation = {
+  name = "fade"
+  start = 0
+  duration = 1
+  repeat = no
+  minValue = 0
+  maxValue = 1
+  curve = { 0 0 0.15 1 0.70 1 1 0 }
+  op = "MUL"
+  time = "life"
+ }
+}

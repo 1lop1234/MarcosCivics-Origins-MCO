@@ -69,12 +69,16 @@ country_event = {
     }
     if = {
      limit = { event_target:mco_body = { planet_size > 1 } }
-     event_target:mco_body = { change_planet_size = -1 }
+     event_target:mco_body = {
+      change_planet_size = -1
+      mco_scan = yes
+     }
      country_event = { id = mco.11 days = 90 }
     }
     else = {
      event_target:mco_body = {
       set_planet_flag = mco_echo
+      mco_show_echo = yes
       add_modifier = { modifier = mco_echo days = -1 }
      }
      mco_release = yes
@@ -143,4 +147,26 @@ country_event = {
  desc = mco.14.desc
  picture = GFX_evt_in_the_dark
  option = { name = OK }
+}
+
+# One-time retrofit for pre-0.1.6 saves. Never restart work or reroll rewards.
+country_event = {
+ id = mco.23
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = {
+  has_origin = origin_mco_librarium
+  NOT = { has_country_flag = mco_vfx_checked }
+ }
+ immediate = {
+  set_country_flag = mco_vfx_checked
+  every_owned_starbase = {
+   solar_system = {
+    every_system_planet = {
+     limit = { has_planet_flag = mco_echo }
+     mco_show_echo = yes
+    }
+   }
+  }
+ }
 }

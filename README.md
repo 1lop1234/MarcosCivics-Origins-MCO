@@ -1,6 +1,6 @@
 # MarcosCivics&Origins (MCO)
 
-## The Librarium 0.1.5 for Stellaris 4.6.1
+## The Librarium 0.1.6 for Stellaris 4.6.1
 
 Extract **one** built ZIP directly into the Stellaris user mod directory. Disable older MCO versions. Use the standard package alone, or enable Ancient Cache of Technologies followed by the ACOT package. The latter contains all of MCO and omits third-party assets. Start a new game for reliable tests. Old systems will lack the new moon, past research will not replay popups, and active projects from older builds are not migrated to parallel slots. Keep a backup before switching versions.
 
@@ -20,3 +20,11 @@ For diagnostics run `event mcoload.1` in a non-Ironman game. Preserve game.log a
 Run `python3 tools/progression.py` after editing the technology catalog. Run `python3 tools/check_balance.py`, `python3 tools/build.py` and `python3 tools/build.py --acot` with Python 3.10 or later. ZIPs appear under dist. Static checks do not execute Stellaris.
 
 [Earlier design notes](docs/librarium.md) contain historical proposals. The current playtest and generated files take precedence.
+
+### Digitization visuals
+
+On the system map, look for two rotating scan rings and small drifting squares immediately after confirming a choice. After each 90-day cycle the rings renew at the target's new size. A permanent wireframe globe replaces the scan when the final yield is recorded. These non-selectable ambient effects do not replace the body or occupy its station slot.
+
+On a backed-up 0.1.5 save, wait one monthly pulse for the one-time scan of owned systems. Older Echoes lack original size data, so the retrofit uses the small projection for ordinary bodies and the large one for stars and gas giants. In-progress targets gain visuals on their next successful tick. Test persistence after saving and reloading, and check the deposit totals and station tooltip.
+
+The original DDS masks and particle settings are included. To regenerate them and a static contact sheet, use `python3 tools/make_vfx.py` with Pillow and DejaVu Sans. The preview omits game models, camera scaling and in-engine lighting.

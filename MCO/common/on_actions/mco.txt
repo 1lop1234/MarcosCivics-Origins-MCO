@@ -1,2 +1,2 @@
 on_game_start_country = { events = { mco.1 } }
-on_monthly_pulse_country = { events = { mco.21 } }
+on_monthly_pulse_country = { events = { mco.21 mco.23 } }

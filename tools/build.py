@@ -22,7 +22,7 @@ if not acot:
 files = [root / "MCO.mod", *sorted(p for p in mod.rglob("*") if p.is_file())]
 scripts = []
 for path in files:
-    if path.suffix not in {".txt", ".mod"}:
+    if path.suffix not in {".txt", ".mod", ".asset", ".gfx"}:
         continue
     data = path.read_text(encoding="utf-8-sig")
     clean = re.sub(r'"[^"\n]*"|#[^\n]*', '', data)
@@ -47,7 +47,7 @@ assert len(set(keys)) == len(keys)
 for key in re.findall(r'(?:title|desc|name|custom_tooltip|fail_text)\s*=\s*(mco[\w.]+)', all_code):
     assert key in keys, key
 events = re.findall(r'(?m)^country_event\s*=\s*\{\s*id\s*=\s*(mco\.\d+)', all_code)
-assert len(events) == len(set(events)) == (27 if acot else 23)
+assert len(events) == len(set(events)) == (28 if acot else 24)
 assert set(re.findall(r'mco\.\d+', all_code)) == set(events)
 for key in re.findall(r'(?:add_deposit|modifier|initializer|change_pc|add_research_option)\s*=\s*((?:\w+_)?mco\w*)', all_code):
     if key in {"d_mco_research_", "d_mco_mining_"}:
@@ -83,15 +83,36 @@ for key, _, tier, _, req, _ in catalog:
     for dependency in req.split():
         if not dependency.startswith("tech_"):
             assert any(t[0]==dependency and t[2]<=tier for t in catalog)
-out = root / f"dist/MCO-0.1.5{suffix}.zip"
+# Resolve the particle chain from the ambient object to the DDS masks.
+gfx = mod/"gfx/particles"
+visual_code = "\n".join(p.read_text() for p in files if p.suffix in {".asset", ".gfx"} or p.parent.name == "ambient_objects")
+vfx = (mod/"common/scripted_effects/mco_visuals.txt").read_text()
+for phase, days in (("scan",90),("echo",-1)):
+    assert len(re.findall(rf"STAGE = {phase} SCALE = [0-9.]+ DAYS = {days} ",vfx)) == 3
+    for link, ref in (("entity","entity"),("particle","effect"),("type","particles")):
+        key = f'"mco_{phase}_{ref}"'
+        assert f'{link} = {key}' in visual_code and f'name = {key}' in visual_code
+    assert f'name = "mco_{phase}_object"' in visual_code
+    particle = (gfx/"mco"/f"{phase}.asset").read_text()
+    masks = re.findall(r'file = "([^"]+\.dds)"',particle)
+    assert len(masks) == 3
+    for mask in masks:
+        raw = (mod/mask).read_bytes()
+        side = 64 if mask.endswith("bit.dds") else 512
+        assert raw[:4] == b"DDS " and len(raw) == 128 + 4*side**2
+        assert int.from_bytes(raw[12:16],"little") == int.from_bytes(raw[16:20],"little") == side
+        assert min(raw[131::4]) == 0 and max(raw[131::4]) > 200
+assert all_code.count("mco_scan = yes") == 2
+assert "has_planet_flag = mco_projected" in vfx
+out = root / f"dist/MCO-0.1.6{suffix}.zip"
 out.parent.mkdir(exist_ok=True)
 # Isolate the diagnostic package from earlier launcher paths.
-folder = "MCO_015"+suffix
+folder = "MCO_016"+suffix
 entries = {f"{folder}/{p.relative_to(mod).as_posix()}": p.read_bytes()
            for p in files if p.is_relative_to(mod)}
 if acot:
     descriptor = folder+"/descriptor.mod"
-    entries[descriptor] = entries[descriptor].replace(b'0.1.5"', b'0.1.5 ACOT"', 1)
+    entries[descriptor] = entries[descriptor].replace(b'0.1.6"', b'0.1.6 ACOT"', 1)
 entries[folder+".mod"] = entries[folder+"/descriptor.mod"] + f'path="mod/{folder}"\n'.encode()
 with ZipFile(out, "w", ZIP_DEFLATED) as archive:
     for name, data in entries.items():

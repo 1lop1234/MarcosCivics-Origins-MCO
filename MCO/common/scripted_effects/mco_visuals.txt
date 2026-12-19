@@ -1,0 +1,55 @@
+# Planet scope. Objects are non-selectable and do not occupy an orbital slot.
+mco_project_vfx = {
+ create_ambient_object = {
+  type = mco_$STAGE$_object
+  location = this
+  use_3d_location = yes
+  scale = $SCALE$
+  duration = $DAYS$
+ }
+}
+
+# One 90-day effect per cycle. Refresh at the new size only if work continues.
+mco_scan = {
+ if = {
+  limit = { planet_size >= 20 }
+  mco_project_vfx = { STAGE = scan SCALE = 2.5 DAYS = 90 }
+ }
+ else_if = {
+  limit = { planet_size >= 8 }
+  mco_project_vfx = { STAGE = scan SCALE = 1.65 DAYS = 90 }
+ }
+ else = { mco_project_vfx = { STAGE = scan SCALE = 1 DAYS = 90 } }
+}
+
+mco_remember_radius = {
+ if = {
+  limit = { planet_size >= 20 }
+  set_planet_flag = mco_large_projection
+ }
+ else_if = {
+  limit = { planet_size >= 8 }
+  set_planet_flag = mco_medium_projection
+ }
+}
+
+# Keep original size band for the permanent projection. Older saves only
+# retained size one, so infer a band from the surviving body class.
+mco_show_echo = {
+ if = {
+  limit = {
+   has_planet_flag = mco_echo
+   NOT = { has_planet_flag = mco_projected }
+  }
+  if = {
+   limit = { OR = { has_planet_flag = mco_large_projection is_star = yes is_planet_class = pc_gas_giant } }
+   mco_project_vfx = { STAGE = echo SCALE = 2.1 DAYS = -1 }
+  }
+  else_if = {
+   limit = { has_planet_flag = mco_medium_projection }
+   mco_project_vfx = { STAGE = echo SCALE = 1.45 DAYS = -1 }
+  }
+  else = { mco_project_vfx = { STAGE = echo SCALE = 1 DAYS = -1 } }
+  set_planet_flag = mco_projected
+ }
+}

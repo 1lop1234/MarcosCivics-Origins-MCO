@@ -80,7 +80,7 @@
  d_mco_mining_food_4_desc:0 "Recovered during digitization."
  d_mco_research_food_4:0 "Archived Food (+2.5)"
  d_mco_research_food_4_desc:0 "Recovered during digitization."
- mcoload.1.name:0 "MCO 0.1.5 loaded"
+ mcoload.1.name:0 "MCO 0.1.6 loaded"
  mcoload.1.desc:0 "The game found the MCO event and its English text. This check makes no changes to your empire."
  zone_mco_radiators:0 "Librarium - Cooling Annex"
  zone_mco_radiators_desc:0 "Provides 5 cooling per completed district of this type. Updates monthly."

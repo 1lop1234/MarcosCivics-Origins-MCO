@@ -1,0 +1,12 @@
+objectTypes = {
+ pdxparticle = {
+  name = "mco_scan_effect"
+  type = "mco_scan_particles"
+  scale = 1.0
+ }
+ pdxparticle = {
+  name = "mco_echo_effect"
+  type = "mco_echo_particles"
+  scale = 1.0
+ }
+}

@@ -114,6 +114,8 @@ mco_begin = {
   change_variable = { which = mco_active value = 1 }
   event_target:mco_body = {
    set_planet_flag = mco_busy
+   mco_remember_radius = yes
+   mco_scan = yes
    set_planet_flag = mco_mode_$MODE$
    set_variable = { which = mco_step_heat value = $HEAT$ }
   }
