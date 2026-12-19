@@ -1,0 +1,299 @@
+mco_servers_specialist = {
+ category = specialist
+ swappable_data = {
+  default = {
+   icon = physicist
+   building_icon = building_research_lab_1
+   condition_string = SPECIALIST_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_specialist_job
+ possible = { complex_specialist_job_check_trigger = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } station_gatherers_produces_mult = 0.01 station_researchers_produces_mult = 0.01 }
+ weight = { weight = @specialist_job_weight }
+}
+
+mco_servers_machine = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = physicist
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } station_gatherers_produces_mult = 0.01 station_researchers_produces_mult = 0.01 }
+ weight = { weight = @complex_drone_job_weight }
+}
+
+mco_servers_hive = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = physicist
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } station_gatherers_produces_mult = 0.01 station_researchers_produces_mult = 0.01 }
+ weight = { weight = @complex_drone_job_weight }
+}
+
+mco_mining_specialist = {
+ category = specialist
+ swappable_data = {
+  default = {
+   icon = engineer
+   building_icon = building_research_lab_1
+   condition_string = SPECIALIST_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_specialist_job
+ possible = { complex_specialist_job_check_trigger = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } station_gatherers_produces_mult = 0.02 }
+ weight = { weight = @specialist_job_weight }
+}
+
+mco_mining_machine = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = engineer
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } station_gatherers_produces_mult = 0.02 }
+ weight = { weight = @complex_drone_job_weight }
+}
+
+mco_mining_hive = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = engineer
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } station_gatherers_produces_mult = 0.02 }
+ weight = { weight = @complex_drone_job_weight }
+}
+
+mco_science_specialist = {
+ category = specialist
+ swappable_data = {
+  default = {
+   icon = physicist
+   building_icon = building_research_lab_1
+   condition_string = SPECIALIST_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_specialist_job
+ possible = { complex_specialist_job_check_trigger = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } station_researchers_produces_mult = 0.02 }
+ weight = { weight = @specialist_job_weight }
+}
+
+mco_science_machine = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = physicist
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } station_researchers_produces_mult = 0.02 }
+ weight = { weight = @complex_drone_job_weight }
+}
+
+mco_science_hive = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = physicist
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } station_researchers_produces_mult = 0.02 }
+ weight = { weight = @complex_drone_job_weight }
+}
+
+mco_thermal_specialist = {
+ category = specialist
+ swappable_data = {
+  default = {
+   icon = engineer
+   building_icon = building_research_lab_1
+   condition_string = SPECIALIST_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_specialist_job
+ possible = { complex_specialist_job_check_trigger = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_thermal_relief = 5 }
+
+ weight = { weight = @specialist_job_weight }
+}
+
+mco_thermal_machine = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = engineer
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_thermal_relief = 5 }
+
+ weight = { weight = @complex_drone_job_weight }
+}
+
+mco_thermal_hive = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = engineer
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 3  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_thermal_relief = 5 }
+
+ weight = { weight = @complex_drone_job_weight }
+}
+
+mco_compression_specialist = {
+ category = specialist
+ swappable_data = {
+  default = {
+   icon = physicist
+   building_icon = building_research_lab_1
+   condition_string = SPECIALIST_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_specialist_job
+ possible = { complex_specialist_job_check_trigger = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 4  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } empire_size_districts_mult = -0.005 }
+ weight = { weight = @specialist_job_weight }
+}
+
+mco_compression_machine = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = physicist
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 4  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } empire_size_districts_mult = -0.005 }
+ weight = { weight = @complex_drone_job_weight }
+}
+
+mco_compression_hive = {
+ category = complex_drone
+ swappable_data = {
+  default = {
+   icon = physicist
+   building_icon = building_research_lab_1
+   condition_string = DRONE_JOB_TRIGGER
+  }
+ }
+ possible_precalc = can_fill_drone_job
+ possible = { can_think = yes }
+ resources = {
+  category = planet_jobs
+  upkeep = { energy = 4  }
+ }
+ triggered_planet_modifier = { potential = { mco_powered = yes } mco_processor_heat = 1 }
+ triggered_country_modifier = { potential = { mco_powered = yes } empire_size_districts_mult = -0.005 }
+ weight = { weight = @complex_drone_job_weight }
+}

@@ -15,9 +15,14 @@ pc_mco_librarium = {
  planet_size = 20
  starting_planet = no
  colonizable = yes
- district_set = standard
+ district_set = mco_librarium
+ starting_district = district_mco_residential
  ideal = yes
  show_city = no
  carry_cap_per_free_district = @carry_cap_normal
- modifier = { pop_environment_tolerance = 1 }
+ modifier = {
+  pop_environment_tolerance = 1
+  district_mco_servers_max_add = 20
+  district_mco_simulation_max_add = 6
+ }
 }

@@ -1,17 +1,166 @@
+district_mco_residential = {
+ icon = district_city
+ gridbox = district_city
+ district_background = district_city
+ custom_gui = planet_district_entry_width_3
+ district_width = 3
+ base_buildtime = 360
+ is_uncapped = {}
+ zone_slots = { slot_city_government slot_city_01 slot_city_02 slot_mco_services }
+ show_on_uncolonized = { uses_district_set = mco_librarium }
+ potential = { exists = owner uses_district_set = mco_librarium }
+ resources = {
+  category = planet_districts
+  cost = { minerals = 800 }
+  upkeep = { energy = 5 }
+
+ }
+ planet_modifier = { planet_housing_add = 1500 }
+}
+
+district_mco_power = {
+ icon = district_generator
+ gridbox = district_generator
+ district_background = district_generator
+ district_width = 1
+ base_buildtime = 240
+ is_uncapped = {}
+ zone_slots = { slot_energy slot_energy_urban }
+ show_on_uncolonized = { uses_district_set = mco_librarium }
+ potential = { exists = owner uses_district_set = mco_librarium }
+ resources = {
+  category = planet_districts
+  cost = { minerals = 300 }
+  upkeep = { energy = 1 }
+
+ }
+ planet_modifier = { planet_housing_add = 200 }
+ inline_script = { script = jobs/technicians_add AMOUNT = @base_rural_district_jobs }
+}
+
+district_mco_mines = {
+ icon = district_mining
+ gridbox = district_mining
+ district_background = district_mining
+ district_width = 1
+ base_buildtime = 240
+ is_uncapped = {}
+ zone_slots = { slot_minerals slot_minerals_urban }
+ show_on_uncolonized = { uses_district_set = mco_librarium }
+ potential = { exists = owner uses_district_set = mco_librarium }
+ resources = {
+  category = planet_districts
+  cost = { minerals = 300 }
+  upkeep = { energy = 1 }
+
+ }
+ planet_modifier = { planet_housing_add = 200 }
+ inline_script = { script = jobs/miners_add AMOUNT = @base_rural_district_jobs }
+}
+
+district_mco_farms = {
+ icon = district_farming
+ gridbox = district_farming
+ district_background = district_farming
+ district_width = 1
+ base_buildtime = 240
+ is_uncapped = {}
+ zone_slots = { slot_food slot_food_urban }
+ show_on_uncolonized = { uses_district_set = mco_librarium }
+ potential = { exists = owner uses_district_set = mco_librarium }
+ resources = {
+  category = planet_districts
+  cost = { minerals = 300 }
+  upkeep = { energy = 1 }
+
+ }
+ planet_modifier = { planet_housing_add = 200 }
+ inline_script = { script = jobs/farmers_add AMOUNT = @base_rural_district_jobs }
+}
+
 district_mco_cooling = {
  icon = district_generator
  gridbox = district_generator
  district_background = district_generator
- custom_gui = planet_district_entry_width_1
- zone_slots = { slot_mco_cooling }
+ district_width = 1
  base_buildtime = 240
  is_uncapped = {}
- show_on_uncolonized = { is_planet_class = pc_mco_librarium }
- potential = { exists = owner uses_district_set = standard is_planet_class = pc_mco_librarium }
+ zone_slots = { slot_mco_cooling }
+ show_on_uncolonized = { uses_district_set = mco_librarium }
+ potential = { exists = owner uses_district_set = mco_librarium }
  resources = {
   category = planet_districts
   cost = { minerals = 400 }
-  upkeep = { energy = 2 }
+
+  upkeep = { trigger = { mco_can_cool_3 = yes } energy = 16 rare_crystals = 0.2 }
+  upkeep = { trigger = { NOT = { mco_can_cool_3 = yes } mco_can_cool_2 = yes } energy = 8 exotic_gases = 0.1 }
+  upkeep = { trigger = { NOT = { mco_can_cool_2 = yes } NOT = { mco_can_cool_3 = yes } mco_can_cool_1 = yes } energy = 4  }
+  upkeep = { trigger = { NOT = { mco_can_cool_1 = yes } NOT = { mco_can_cool_2 = yes } NOT = { mco_can_cool_3 = yes } } energy = 2  }
  }
  planet_modifier = { mco_cooling_capacity = 5 }
+}
+
+district_mco_servers = {
+ icon = district_arcology_housing
+ gridbox = district_arcology_housing
+ district_background = district_arcology_housing
+ district_width = 1
+ base_buildtime = 360
+ is_uncapped = { always = no }
+ zone_slots = { slot_mco_servers }
+ show_on_uncolonized = { uses_district_set = mco_librarium }
+ potential = { exists = owner uses_district_set = mco_librarium }
+ resources = {
+  category = planet_districts
+  cost = { minerals = 600 }
+  upkeep = { energy = 1 }
+
+ }
+ planet_modifier = { planet_housing_add = 100 }
+}
+
+district_mco_archives = {
+ icon = district_arcology_leisure
+ gridbox = district_arcology_leisure
+ district_background = district_arcology_leisure
+ district_width = 1
+ base_buildtime = 360
+ is_uncapped = {}
+ zone_slots = { slot_mco_archives }
+ show_on_uncolonized = { uses_district_set = mco_librarium }
+ potential = { exists = owner uses_district_set = mco_librarium }
+ resources = {
+  category = planet_districts
+  cost = { minerals = 600 }
+  upkeep = { energy = 4 }
+  produces = { trigger = { has_zone = { zone = zone_mco_archive } mco_powered = yes } unity = 4 }
+  produces = { trigger = { has_zone = { zone = zone_mco_archive } mco_powered = yes owner = { has_technology = tech_mco_industry } } unity = 2 }
+  produces = { trigger = { has_zone = { zone = zone_mco_trade } mco_powered = yes } trade = 6 }
+  produces = { trigger = { has_zone = { zone = zone_mco_trade } mco_powered = yes owner = { has_technology = tech_mco_industry } } trade = 3 }
+  upkeep = { trigger = { owner = { has_technology = tech_mco_industry } } energy = 2 }
+ }
+ planet_modifier = { mco_machine_heat = 2 }
+ triggered_planet_modifier = {
+  potential = { owner = { has_technology = tech_mco_industry } }
+  modifier = { mco_machine_heat = 1 }
+ }
+}
+
+district_mco_simulation = {
+ icon = district_city
+ gridbox = district_city
+ district_background = district_city
+ district_width = 1
+ base_buildtime = 360
+ is_uncapped = { always = no }
+ zone_slots = { slot_mco_simulation }
+ show_on_uncolonized = { uses_district_set = mco_librarium }
+ potential = { exists = owner uses_district_set = mco_librarium }
+ resources = {
+  category = planet_districts
+  cost = { minerals = 900 }
+  upkeep = { energy = 6 }
+  upkeep = { trigger = { has_zone = { zone = zone_mco_command } } energy = 4 }
+ }
+ planet_modifier = { mco_machine_heat = 3 }
 }

@@ -1,5 +1,4 @@
-mco_cooling_capacity = {
- category = planet
- good = yes
- icon = mod_planet_max_districts_add
-}
+mco_cooling_capacity = { category = planet good = yes icon = mod_planet_max_districts_add }
+mco_processor_heat = { category = planet good = no icon = mod_planet_max_districts_add }
+mco_machine_heat = { category = planet good = no icon = mod_planet_max_districts_add }
+mco_thermal_relief = { category = planet good = yes icon = mod_planet_max_districts_add }

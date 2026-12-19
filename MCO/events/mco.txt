@@ -10,10 +10,14 @@ country_event = {
   set_country_flag = mco_ready
   begin_event_chain = { event_chain = mco_basics target = root }
   capital_scope = {
-   change_pc = pc_mco_librarium
+   mco_convert_capital = yes
    add_deposit = d_mco_stacks
    add_deposit = d_mco_damage
-   set_variable = { which = mco_heat value = 2 }
+   set_variable = { which = mco_archive_heat value = 0 }
+   set_variable = { which = mco_random_heat value = 0 }
+   set_variable = { which = mco_selected_heat value = 0 }
+   set_variable = { which = mco_exotic_heat value = 0 }
+   set_variable = { which = mco_damage_heat value = 2 }
    set_variable = { which = mco_cooling value = 5 }
    mco_refresh = yes
   }
@@ -60,7 +64,17 @@ country_event = {
       set_variable = { which = mco_step_heat value = 1 }
      }
      event_target:mco_home = {
-      change_variable = { which = mco_heat value = prev.mco_step_heat }
+      set_variable = { which = mco_new_heat value = prev.mco_step_heat }
+      change_variable = { which = mco_archive_heat value = mco_new_heat }
+      if = {
+       limit = { check_variable = { which = mco_new_heat value = 1 } }
+       change_variable = { which = mco_random_heat value = mco_new_heat }
+      }
+      else_if = {
+       limit = { check_variable = { which = mco_new_heat value < 6 } }
+       change_variable = { which = mco_selected_heat value = mco_new_heat }
+      }
+      else = { change_variable = { which = mco_exotic_heat value = mco_new_heat } }
      }
     }
     event_target:mco_home = {
@@ -125,15 +139,14 @@ country_event = {
  }
  immediate = {
   capital_scope = {
-   mco_count_cooling = yes
+   mco_measure = yes
    if = {
     limit = {
      OR = {
-      NOT = { has_planet_flag = mco_relative }
+      NOT = { check_variable = { which = mco_total value = mco_heat } }
       NOT = { check_variable = { which = mco_current value = mco_cooling } }
      }
     }
-    set_planet_flag = mco_relative
     mco_refresh = yes
    }
   }
@@ -169,4 +182,22 @@ country_event = {
    }
   }
  }
+}
+
+country_event = {
+ id = mco.30
+ is_triggered_only = yes
+ title = mco.30.name
+ desc = mco.30.desc
+ picture = GFX_evt_alien_planet
+ option = { name = OK }
+}
+
+country_event = {
+ id = mco.31
+ is_triggered_only = yes
+ title = mco.31.name
+ desc = mco.31.desc
+ picture = GFX_evt_alien_planet
+ option = { name = OK }
 }

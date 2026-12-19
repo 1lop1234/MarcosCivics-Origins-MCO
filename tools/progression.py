@@ -1,5 +1,6 @@
 """Generate linked techs, guide entries, notifications and choice effects from one catalog."""
 from pathlib import Path
+from economy import generate_economy
 
 # key, title, tier, base cost, prerequisite keys, unlock text
 BASE = [
@@ -16,8 +17,8 @@ BASE = [
  ('holes','Singularity Digitization',5,40000,'remnants','Digitize black holes.'),
  ('focus','Focused Archives',3,6000,'asteroids tech_cruisers','Choose research or basic resources. Each cycle adds 2 heat.'),
  ('precise','Precision Archives',4,11000,'focus tech_battleships','Choose one science or basic resource. Each cycle adds 3 heat.'),
- ('industry','Industrial Archives',4,14000,'precise','Select alloys or consumer goods. Each cycle adds 4 heat.'),
- ('strategic','Strategic Archives',5,18000,'industry','Select gases, crystals or motes once you know their respective extraction technology. Each cycle adds 5 heat.'),
+ ('industry','Industrial Archives',4,14000,'precise','Automated Archives gain 50% output for 2 energy and 1 extra heat each. Select alloys or consumer goods. Each cycle adds 4 heat.'),
+ ('strategic','Strategic Archives',5,18000,'industry','Unlock Advanced Command Simulation. Select gases, crystals or motes once you know their respective extraction technology. Each cycle adds 5 heat.'),
  ('cold1','Industrial Cooling',2,3000,'asteroids','Each cooling district now supplies 10 cooling.'),
  ('cold2','Cryogenic Cooling',3,7000,'cold1','Each cooling district now supplies 20 cooling.'),
  ('cold3','Advanced Cooling',4,14000,'cold2','Each cooling district now supplies 40 cooling.'),
@@ -34,8 +35,8 @@ ACOT = [
  ('cold4','Dark Matter Cooling',5,24000,'cold3 dm','Each cooling district now supplies 80 cooling.'),
  ('cold5','Dark Energy Cooling',5,34000,'cold4 de','Each cooling district now supplies 160 cooling.'),
  ('cold6','Stellarite Cooling',5,52000,'cold5 se','Each cooling district now supplies 320 cooling.'),
- ('servers_dm','Dark Matter Servers',5,26000,'dm','Server Halls now boost both station types by 10% in total.'),
- ('servers_de','Dark Energy Servers',5,36000,'servers_dm de','Server Halls now boost both station types by 15% in total.'),
+ ('servers_dm','Dark Matter Servers',5,26000,'dm','Unlock Dark Matter Processing in Server Halls.'),
+ ('servers_de','Dark Energy Servers',5,36000,'servers_dm de','Unlock Dark Energy Processing in Server Halls.'),
 ]
 # Mode, name, tech, heat, deposit resource, base yield, harvesting requirement.
 RARE = [
@@ -60,6 +61,7 @@ def generate(mod, acot=False):
         p=mod/name
         p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text(text.replace("\n  \n","\n"),encoding='utf-8')
+    generate_economy(mod,acot)
     loc=['l_english:']
     def label(key,text):
         loc.append(f' {key}:0 "{text}"')
@@ -152,23 +154,11 @@ def generate(mod, acot=False):
     write('common/scripted_triggers/mco_progress.txt',slots+targets+'   }\n  }\n }\n}\n')
     effects='''mco_count_cooling = {
  export_modifier_to_variable = { modifier = mco_cooling_capacity variable = mco_current }
+ set_variable = { which = mco_per_tower value = 5 }
 '''
     for i in range(6 if acot else 3,0,-1):
-        effects+=f' {"if" if i==(6 if acot else 3) else "else_if"} = {{ limit = {{ owner = {{ has_technology = tech_mco_cold{i} }} }} multiply_variable = {{ which = mco_current value = {2**i} }} }}\n'
+        effects+=f' {"if" if i==(6 if acot else 3) else "else_if"} = {{ limit = {{ mco_can_cool_{i} = yes }} set_variable = {{ which = mco_per_tower value = {5*2**i} }} multiply_variable = {{ which = mco_current value = {2**i} }} }}\n'
     effects+=' change_variable = { which = mco_current value = 5 }\n}\n'
-    if acot:
-        z=mod/'common/zones/mco.txt'
-        z.write_text(z.read_text().replace('zone_mco_servers = {','''zone_mco_servers = {
- triggered_country_modifier = {
-  potential = { owner = { has_technology = tech_mco_servers_dm } }
-  station_gatherers_produces_mult = 0.05
-  station_researchers_produces_mult = 0.05
- }
- triggered_country_modifier = {
-  potential = { owner = { has_technology = tech_mco_servers_de } }
-  station_gatherers_produces_mult = 0.05
-  station_researchers_produces_mult = 0.05
- }'''))
     modes=[('random','Random','',1,''),('science','Random research','focus',2,''),('basic','Random resources','focus',2,'')]
     sciences=['physics','society','engineering']
     basics=['minerals','energy','food']

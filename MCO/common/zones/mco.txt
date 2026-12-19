@@ -1,137 +1,283 @@
-zone_mco_pumps = {
- icon = GFX_district_specialization_physics
- base_buildtime = 120
- zone_sets = { mco_cooling }
- potential = { is_planet_class = pc_mco_librarium }
- resources = { category = planet_zones }
+zone_mco_services = {
+ icon = GFX_district_specialization_urban
+ base_buildtime = 180
+ zone_sets = { mco_services }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
  max_buildings = 1
  included_buildings = { all }
+ district_planet_modifier = { planet_amenities_add = 100 }
 }
 
-# Offer an archive specialization in the existing urban slots for all authorities.
-zone_mco_archive = {
- icon = GFX_district_specialization_bureaucrat
- base_buildtime = 240
- potential = { is_planet_class = pc_mco_librarium }
- zone_sets = { urban }
- resources = {
-  category = planet_zones
-  cost = { minerals = 400 }
-  upkeep = { energy = 4 }
-  produces = { unity = 4 }
- }
- max_buildings = 3
- included_buildings = { all }
-}
-
-zone_mco_radiators = {
- district_planet_modifier = { mco_cooling_capacity = 5 }
+zone_mco_assembly = {
  icon = GFX_district_specialization_healthcare
- base_buildtime = 240
- potential = { is_planet_class = pc_mco_librarium }
- zone_sets = { urban }
- planet_limit = { base = 1 }
- resources = {
-  category = planet_zones
-  cost = { minerals = 400 }
-  upkeep = { energy = 2 }
- }
- max_buildings = 3
+ base_buildtime = 180
+ zone_sets = { mco_services }
+ potential = { is_planet_class = pc_mco_librarium owner = { is_machine_empire = yes } }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
  included_buildings = { all }
+ district_planet_modifier = { job_replicator_add = 50 }
+}
+
+zone_mco_brood = {
+ icon = GFX_district_specialization_healthcare
+ base_buildtime = 180
+ zone_sets = { mco_services }
+ potential = { is_planet_class = pc_mco_librarium owner = { is_hive_empire = yes } }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ district_planet_modifier = { job_spawning_drone_add = 50 }
+}
+
+zone_mco_clinics = {
+ icon = GFX_district_specialization_healthcare
+ base_buildtime = 180
+ zone_sets = { mco_services }
+ potential = { is_planet_class = pc_mco_librarium owner = { is_gestalt = no } }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ district_planet_modifier = { job_healthcare_add = 50 }
+}
+
+zone_mco_pumps = {
+ icon = GFX_district_specialization_healthcare
+ base_buildtime = 180
+ zone_sets = { mco_cooling }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+
 }
 
 zone_mco_servers = {
  icon = GFX_district_specialization_physics
- base_buildtime = 240
- potential = { is_planet_class = pc_mco_librarium }
- zone_sets = { urban }
- planet_limit = { base = 1 }
- resources = {
-  category = planet_zones
-  cost = { minerals = 400 }
-  upkeep = { energy = 5 }
- }
- country_modifier = { station_gatherers_produces_mult = 0.05 station_researchers_produces_mult = 0.05 }
- max_buildings = 3
+ base_buildtime = 180
+ zone_sets = { mco_servers }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
  included_buildings = { all }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_gestalt = no } }
+  job_mco_servers_specialist_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_machine_empire = yes } }
+  job_mco_servers_machine_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_hive_empire = yes } }
+  job_mco_servers_hive_add = 100
+ }
+}
+
+zone_mco_mining = {
+ icon = GFX_district_specialization_physics
+ base_buildtime = 180
+ zone_sets = { mco_servers }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_gestalt = no } }
+  job_mco_mining_specialist_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_machine_empire = yes } }
+  job_mco_mining_machine_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_hive_empire = yes } }
+  job_mco_mining_hive_add = 100
+ }
+}
+
+zone_mco_science = {
+ icon = GFX_district_specialization_physics
+ base_buildtime = 180
+ zone_sets = { mco_servers }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_gestalt = no } }
+  job_mco_science_specialist_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_machine_empire = yes } }
+  job_mco_science_machine_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_hive_empire = yes } }
+  job_mco_science_hive_add = 100
+ }
+}
+
+zone_mco_thermal = {
+ icon = GFX_district_specialization_physics
+ base_buildtime = 180
+ zone_sets = { mco_servers }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_gestalt = no } }
+  job_mco_thermal_specialist_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_machine_empire = yes } }
+  job_mco_thermal_machine_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_hive_empire = yes } }
+  job_mco_thermal_hive_add = 100
+ }
+}
+
+zone_mco_compression = {
+ icon = GFX_district_specialization_physics
+ base_buildtime = 180
+ zone_sets = { mco_servers }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_gestalt = no } }
+  job_mco_compression_specialist_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_machine_empire = yes } }
+  job_mco_compression_machine_add = 100
+ }
+ triggered_district_planet_modifier = {
+  potential = { owner = { is_hive_empire = yes } }
+  job_mco_compression_hive_add = 100
+ }
+}
+
+zone_mco_archive = {
+ icon = GFX_district_specialization_culture_worker
+ base_buildtime = 180
+ zone_sets = { mco_archives }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 2
+ included_buildings = { all }
+
 }
 
 zone_mco_trade = {
  icon = GFX_district_specialization_urban
- base_buildtime = 240
- potential = { is_planet_class = pc_mco_librarium }
- zone_sets = { urban }
- planet_limit = { base = 1 }
- resources = {
-  category = planet_zones
-  cost = { minerals = 400 }
-  upkeep = { energy = 4 }
-  produces = { trade = 6 }
- }
- max_buildings = 3
+ base_buildtime = 180
+ zone_sets = { mco_archives }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 2
  included_buildings = { all }
-}
 
-zone_mco_diplomacy = {
- icon = GFX_district_specialization_bureaucrat
- base_buildtime = 240
- potential = { is_planet_class = pc_mco_librarium }
- zone_sets = { urban }
- planet_limit = { base = 1 }
- resources = {
-  category = planet_zones
-  cost = { minerals = 400 }
-  upkeep = { energy = 6 }
- }
- country_modifier = { diplo_weight_mult = 0.05 }
- max_buildings = 3
- included_buildings = { all }
 }
 
 zone_mco_fleet = {
  icon = GFX_district_specialization_duelist
- base_buildtime = 240
- potential = { is_planet_class = pc_mco_librarium }
- zone_sets = { urban }
- planet_limit = { base = 1 }
- resources = {
-  category = planet_zones
-  cost = { minerals = 400 }
-  upkeep = { energy = 6 }
- }
- country_modifier = { country_naval_cap_add = 12 }
- max_buildings = 3
+ base_buildtime = 180
+ zone_sets = { mco_simulation }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
  included_buildings = { all }
+ triggered_district_country_modifier = { potential = { mco_powered = yes } country_naval_cap_add = 4 }
+}
+
+zone_mco_tactics = {
+ icon = GFX_district_specialization_trophy_hunter
+ base_buildtime = 180
+ zone_sets = { mco_simulation }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ triggered_district_country_modifier = { potential = { mco_powered = yes } ship_fire_rate_mult = 0.005 }
+}
+
+zone_mco_diplomacy = {
+ icon = GFX_district_specialization_bureaucrat
+ base_buildtime = 180
+ zone_sets = { mco_simulation }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ triggered_district_country_modifier = { potential = { mco_powered = yes } diplo_weight_mult = 0.01 }
+}
+
+zone_mco_admin = {
+ icon = GFX_district_specialization_urban
+ base_buildtime = 180
+ zone_sets = { mco_simulation }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ triggered_district_country_modifier = { potential = { mco_powered = yes } empire_size_districts_mult = -0.01 }
 }
 
 zone_mco_encrypt = {
- icon = GFX_district_specialization_machine_replication
- base_buildtime = 240
- potential = { is_planet_class = pc_mco_librarium }
- zone_sets = { urban }
- planet_limit = { base = 1 }
- resources = {
-  category = planet_zones
-  cost = { minerals = 400 }
-  upkeep = { energy = 6 }
- }
- country_modifier = { intel_encryption_add = 1 }
- max_buildings = 3
+ icon = GFX_district_specialization_physics
+ base_buildtime = 180
+ zone_sets = { mco_simulation }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
  included_buildings = { all }
+ triggered_country_modifier = {
+  potential = { mco_powered = yes num_districts = { type = district_mco_simulation value >= 3 } }
+  intel_encryption_add = 1
+ }
+ triggered_country_modifier = {
+  potential = { mco_powered = yes num_districts = { type = district_mco_simulation value >= 6 } }
+  intel_encryption_add = 1
+ }
 }
 
 zone_mco_decrypt = {
  icon = GFX_district_specialization_physics
- base_buildtime = 240
- potential = { is_planet_class = pc_mco_librarium }
- zone_sets = { urban }
- planet_limit = { base = 1 }
- resources = {
-  category = planet_zones
-  cost = { minerals = 400 }
-  upkeep = { energy = 6 }
- }
- country_modifier = { intel_decryption_add = 1 }
- max_buildings = 3
+ base_buildtime = 180
+ zone_sets = { mco_simulation }
+ potential = { is_planet_class = pc_mco_librarium  }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
  included_buildings = { all }
+ triggered_country_modifier = {
+  potential = { mco_powered = yes num_districts = { type = district_mco_simulation value >= 3 } }
+  intel_decryption_add = 1
+ }
+ triggered_country_modifier = {
+  potential = { mco_powered = yes num_districts = { type = district_mco_simulation value >= 6 } }
+  intel_decryption_add = 1
+ }
+}
+
+zone_mco_command = {
+ icon = GFX_district_specialization_duelist
+ base_buildtime = 180
+ zone_sets = { mco_simulation }
+ potential = { is_planet_class = pc_mco_librarium owner = { has_technology = tech_mco_strategic } }
+ resources = { category = planet_zones cost = { minerals = 300 } }
+ max_buildings = 1
+ included_buildings = { all }
+ triggered_district_country_modifier = {
+  potential = { mco_powered = yes }
+  country_naval_cap_add = 4
+  ship_fire_rate_mult = 0.005
+ }
+ district_planet_modifier = { mco_machine_heat = 2 }
+
 }

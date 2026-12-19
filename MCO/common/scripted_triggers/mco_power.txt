@@ -1,0 +1,4 @@
+mco_powered = { owner = { NOT = { has_deficit = energy } } }
+mco_can_cool_3 = { mco_powered = yes owner = { has_technology = tech_mco_cold3 NOT = { has_deficit = rare_crystals } } }
+mco_can_cool_2 = { mco_powered = yes owner = { has_technology = tech_mco_cold2 NOT = { has_deficit = exotic_gases } } }
+mco_can_cool_1 = { mco_powered = yes owner = { has_technology = tech_mco_cold1  } }

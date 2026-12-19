@@ -31,7 +31,7 @@ for scale in (1,10,100):
         assert output(v*scale,100*scale)==expected
 assert output(10000,10010)==0 and output(5,0)==10
 assert 'divide_variable = { which = mco_margin value = mco_demand }' in read('scripted_effects')
-assert 'district_planet_modifier = { mco_cooling_capacity = 5 }' in read('zones')
+assert 'planet_modifier = { mco_cooling_capacity = 5 }' in read('districts')
 gates=(mod/'common/scripted_triggers/mco_progress.txt').read_text()
 assert list(map(int,re.findall(r'planet_size <= (\d+)',gates)))==[3,5,10,15,20]
 assert list(map(int,re.findall(r'mco_active value < (\d+)',gates)))==[1,2,3,5,8,12]

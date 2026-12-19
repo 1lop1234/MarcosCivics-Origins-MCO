@@ -16,7 +16,7 @@ d_mco_damage = {
  resources = { category = deposit_blockers_natural cost = { energy = 250 } }
  prerequisites = { tech_powered_exoskeletons }
  on_cleared = {
-  change_variable = { which = mco_heat value = -2 }
+  change_variable = { which = mco_damage_heat value = -2 }
   mco_refresh = yes
  }
  drop_weight = { weight = 0 }

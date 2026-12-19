@@ -1,0 +1,74 @@
+mco_measure = {
+ mco_count_cooling = yes
+ export_modifier_to_variable = { modifier = mco_processor_heat variable = mco_servers_now }
+ export_modifier_to_variable = { modifier = mco_machine_heat variable = mco_auto_now }
+ export_modifier_to_variable = { modifier = mco_thermal_relief variable = mco_relief_now }
+ set_variable = { which = mco_total value = mco_archive_heat }
+ change_variable = { which = mco_total value = mco_damage_heat }
+ change_variable = { which = mco_total value = mco_servers_now }
+ change_variable = { which = mco_total value = mco_auto_now }
+ subtract_variable = { which = mco_total value = mco_relief_now }
+ if = {
+  limit = { check_variable = { which = mco_total value < 0 } }
+  set_variable = { which = mco_total value = 0 }
+ }
+}
+
+mco_snapshot_row = {
+ export_trigger_value_to_variable = { trigger = num_districts parameters = { type = $OLD$ } variable = $COUNT$ }
+}
+
+mco_restore_row = {
+ export_trigger_value_to_variable = { trigger = num_districts parameters = { type = $ROW$ } variable = mco_existing }
+ set_variable = { which = mco_missing value = $COUNT$ }
+ subtract_variable = { which = mco_missing value = mco_existing }
+ if = {
+  limit = { check_variable = { which = mco_missing value > 0 } }
+  while = {
+   count = mco_missing
+   add_district = { district_type = $ROW$ ignore_cap = yes type_conversion = yes }
+  }
+ }
+}
+
+mco_convert_capital = {
+ if = {
+  limit = { owner = { is_machine_empire = yes } }
+  mco_snapshot_row = { OLD = district_nexus COUNT = mco_urban_start }
+ }
+ else_if = {
+  limit = { owner = { is_hive_empire = yes } }
+  mco_snapshot_row = { OLD = district_hive COUNT = mco_urban_start }
+ }
+ else = { mco_snapshot_row = { OLD = district_city COUNT = mco_urban_start } }
+ mco_snapshot_row = { OLD = district_generator COUNT = mco_grid_start }
+ mco_snapshot_row = { OLD = district_mining COUNT = mco_mines_start }
+ mco_snapshot_row = { OLD = district_farming COUNT = mco_farms_start }
+ if = {
+  limit = { check_variable = { which = mco_urban_start value < 3 } }
+  set_variable = { which = mco_urban_start value = 3 }
+ }
+ if = {
+  limit = { check_variable = { which = mco_grid_start value = 0 } check_variable = { which = mco_mines_start value = 0 } }
+  set_variable = { which = mco_grid_start value = 2 }
+  set_variable = { which = mco_mines_start value = 2 }
+ }
+ change_pc = pc_mco_librarium
+ mco_restore_row = { ROW = district_mco_residential COUNT = mco_urban_start }
+ mco_restore_row = { ROW = district_mco_power COUNT = mco_grid_start }
+ mco_restore_row = { ROW = district_mco_mines COUNT = mco_mines_start }
+ mco_restore_row = { ROW = district_mco_farms COUNT = mco_farms_start }
+ if = {
+  limit = { NOT = { has_zone = { zone = zone_research_unity } } }
+  add_zone = { district = district_mco_residential zone = zone_research_unity zone_slot = 1 }
+ }
+ if = {
+  limit = { NOR = { has_zone = { zone = zone_foundry } has_zone = { zone = zone_industrial } } }
+  if = {
+   limit = { owner = { is_gestalt = yes NOT = { has_civic = civic_machine_servitor } } }
+   add_zone = { district = district_mco_residential zone = zone_foundry zone_slot = 2 }
+  }
+  else = { add_zone = { district = district_mco_residential zone = zone_industrial zone_slot = 2 } }
+ }
+ validate_and_repair_planet_buildings_and_districts = yes
+}

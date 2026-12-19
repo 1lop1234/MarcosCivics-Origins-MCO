@@ -1,4 +1,24 @@
+slot_mco_services = {
+ start = zone_mco_services
+ included_zone_sets = { mco_services }
+}
+
 slot_mco_cooling = {
  start = zone_mco_pumps
  included_zone_sets = { mco_cooling }
+}
+
+slot_mco_servers = {
+ start = zone_mco_servers
+ included_zone_sets = { mco_servers }
+}
+
+slot_mco_archives = {
+ start = zone_mco_archive
+ included_zone_sets = { mco_archives }
+}
+
+slot_mco_simulation = {
+ start = zone_mco_fleet
+ included_zone_sets = { mco_simulation }
 }

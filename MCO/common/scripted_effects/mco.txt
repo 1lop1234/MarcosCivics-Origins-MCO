@@ -1,6 +1,7 @@
 # The district modifier counts completed levels, excluding queued construction.
 mco_refresh = {
- mco_count_cooling = yes
+ mco_measure = yes
+ set_variable = { which = mco_heat value = mco_total }
  set_variable = { which = mco_cooling value = mco_current }
  set_variable = { which = mco_margin value = mco_cooling }
  subtract_variable = { which = mco_margin value = mco_heat }
@@ -12,6 +13,16 @@ mco_refresh = {
  }
  multiply_variable = { which = mco_margin value = 100 }
  divide_variable = { which = mco_margin value = mco_demand }
+ if = {
+  limit = { check_variable = { which = mco_margin value <= -15 } NOT = { has_planet_flag = mco_warned } }
+  set_planet_flag = mco_warned
+  owner = { country_event = { id = mco.30 } }
+ }
+ else_if = {
+  limit = { has_planet_flag = mco_warned check_variable = { which = mco_margin value >= 0 } }
+  remove_planet_flag = mco_warned
+  owner = { country_event = { id = mco.31 } }
+ }
  remove_modifier = mco_freeze
  owner = { remove_modifier = mco_output_freeze }
  remove_modifier = mco_chill
